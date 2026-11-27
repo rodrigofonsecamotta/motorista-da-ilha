@@ -227,10 +227,14 @@ button { font-family: inherit; color: inherit; }
 .missao.alerta { animation: chacoalha .4s; background: #ffe8e8; }
 .missao.festa { background: #e6f8e9; }
 
+/* Tela larga: blocos | mapa | programa (em coluna, um bloco embaixo do outro). */
 .area-jogo {
-  display: grid; gap: 12px;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  grid-template-areas: "mapa blocos" "programa programa";
+  display: grid; gap: 12px; align-items: start;
+  grid-template-columns: 215px minmax(0, 1fr) minmax(360px, 34%);
+  grid-template-areas: "blocos mapa programa";
+}
+@media (min-width: 861px) and (max-width: 1099px) {
+  .area-jogo { grid-template-columns: 230px minmax(0, 1fr); grid-template-areas: "mapa mapa" "blocos programa"; }
 }
 .painel { background: var(--painel); border-radius: 22px; padding: 12px; box-shadow: 0 6px 0 rgba(28,126,214,.25); border: 3px solid #fff; }
 .painel-mapa { background: linear-gradient(180deg, #fff, #f1fbff); }
@@ -238,7 +242,7 @@ button { font-family: inherit; color: inherit; }
 .painel h3 { margin: 0; font-size: 22px; }
 .painel-mapa { grid-area: mapa; display: flex; flex-direction: column; }
 .painel-blocos { grid-area: blocos; }
-.painel-programa { grid-area: programa; }
+.painel-programa { grid-area: programa; display: flex; flex-direction: column; min-width: 0; }
 .mapa-topo { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--texto-suave); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
 .info-bloco {
   margin-top: 6px; pointer-events: none;
@@ -291,12 +295,39 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
 
 .lista { display: flex; flex-direction: column; gap: 6px; }
 .lista-raiz {
-  min-height: 120px; max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; background: #f7f3ec; border: 3px dashed var(--borda); border-radius: 14px; padding: 10px;
-  flex-direction: row; flex-wrap: wrap; align-items: flex-start; align-content: flex-start;
+  min-height: 160px; max-height: max(260px, calc(100vh - 420px)); overflow-y: auto; overscroll-behavior: contain; background: #f7f3ec; border: 3px dashed var(--borda); border-radius: 14px; padding: 8px;
+  flex-direction: column; gap: 5px;
 }
-.lista-raiz > .item-programa { width: auto; }
+.lista-raiz > .item-programa { width: 100%; }
+/* blocos do programa numa linha só: mais baixos, um embaixo do outro */
+.item-programa .bloco { min-height: 40px; padding-top: 3px; padding-bottom: 3px; font-size: 17px; }
+.item-programa > .bloco .rotulo { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.item-programa > .bloco .codigo { font-size: 13px; }
+.item-programa .remover { top: 4px; height: 32px; }
+/* cabeçalho do repetir / se numa linha só, e encaixe mais estreito */
+.conteiner-caixa > .bloco { gap: 6px; min-height: 40px; }
+.conteiner-caixa > .bloco .rotulo { flex: 0 0 auto; }
+.item-programa .contador-n button { width: 30px; height: 30px; font-size: 18px; }
+.item-programa .contador-n b { min-width: 22px; font-size: 18px; }
+.item-programa .cond-botao { min-height: 32px; font-size: 15px; padding: 2px 8px; white-space: normal; text-align: left; }
+.conteiner-caixa > .lista { margin-left: 6px; padding: 4px; min-height: 46px; border-width: 2px; }
+.item-programa > .conteiner-caixa { padding: 3px 4px 6px; }
+/* quando o encaixe fica estreito, some o código pequeno e o texto encolhe */
+.lista { container-type: inline-size; }
+@container (max-width: 300px) {
+  .item-programa .contador-n button { width: 26px; height: 28px; font-size: 16px; }
+  .item-programa .contador-n b { min-width: 18px; font-size: 17px; }
+  .item-programa .bloco .remover { width: 28px; height: 30px; }
+  .item-programa > .bloco, .conteiner-caixa > .bloco { padding-right: 34px; }
+  .conteiner-caixa > .bloco { font-size: 16px; padding-left: 4px; }
+}
+@container (max-width: 230px) {
+  .item-programa > .bloco .codigo { display: none; }
+  .item-programa .bloco { font-size: 15px; gap: 4px; }
+  .item-programa .bloco .icone { font-size: 20px; width: 24px; }
+}
 .lista-raiz.vazia::before {
-  content: "Toque nos blocos ou arraste para cá ↓"; color: var(--texto-suave); align-self: center; margin: auto;
+  content: "Toque nos blocos ou arraste para cá ↓"; color: var(--texto-suave); text-align: center; margin: auto;
 }
 .item-programa { position: relative; }
 .item-programa > .bloco { padding-right: 40px; }
@@ -307,7 +338,7 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
 .conteiner-caixa {
   --cor: var(--laranja); --cor-escura: var(--laranja-escuro);
   background: var(--cor); border-radius: 14px; padding: 4px 6px 8px; box-shadow: 0 3px 0 var(--cor-escura);
-  min-width: 220px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab;
+  min-width: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab;
 }
 .conteiner-caixa.roxo { --cor: var(--roxo); --cor-escura: var(--roxo-escuro); }
 .conteiner-caixa > .bloco { box-shadow: none; padding-right: 40px; flex-wrap: wrap; }
@@ -334,7 +365,6 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
   font-weight: 700; color: var(--azul-escuro);
 }
 .marcador { height: 6px; background: var(--roxo); border-radius: 3px; min-width: 40px; }
-.lista-raiz > .marcador { width: 6px; height: 48px; min-width: 0; }
 
 .programa-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 .contador-blocos { font-weight: 700; color: var(--texto-suave); margin-right: auto; }
@@ -348,6 +378,14 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
 }
 .aviso-rapido.mostrar { opacity: 1; transform: translate(-50%, 0); }
 .controles { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.paleta .bloco .codigo { font-size: 13px; overflow-wrap: anywhere; }
+/* no computador o Executar fica sempre à vista, preso no rodapé */
+@media (min-width: 861px) {
+  .controles {
+    position: sticky; bottom: 0; z-index: 15; margin: 8px -8px 0; padding: 10px 8px 12px;
+    background: linear-gradient(rgba(232,251,255,0), rgba(232,251,255,.96) 35%);
+  }
+}
 
 /* ---------- garagem ---------- */
 .garagem { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -440,7 +478,7 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
 
   /* blocos do programa mais enxutos */
   .lista-raiz { max-height: none; overflow: visible; min-height: 90px; }
-  .item-programa > .bloco { min-height: 44px; font-size: 16px; }
+  .item-programa > .bloco { min-height: 40px; font-size: 16px; }
   .item-programa .bloco .codigo { font-size: 13px; }
   .conteiner-caixa { min-width: 0; padding: 3px 4px 6px; }
   .conteiner-caixa > .lista { margin-left: 8px; padding: 4px; }
@@ -497,8 +535,8 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
 
 /* aviso do modo de teste (?liberar) */
 body.modo-teste::after {
-  content: "🔓 Modo teste: todas as fases liberadas"; position: fixed; left: 8px; bottom: 8px; z-index: 50;
+  content: "🔓 Modo teste: todas as fases liberadas"; position: fixed; right: 12px; top: 72px; z-index: 50;
   background: #7048e8; color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 12px;
   pointer-events: none; opacity: .9;
 }
-@media (max-width: 860px) { body.modo-teste::after { bottom: auto; top: 76px; } }
+@media (max-width: 860px) { body.modo-teste::after { top: auto; right: auto; left: 8px; bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 11px; padding: 2px 8px; } }

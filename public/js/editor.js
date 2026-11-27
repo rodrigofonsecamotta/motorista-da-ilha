@@ -423,15 +423,10 @@ export class Editor {
 
   indiceNaLista(lista, x, y) {
     const filhos = this.filhos(lista);
-    const horizontal = lista.classList.contains("lista-raiz");
+    // todas as listas são verticais: um bloco embaixo do outro
     for (let i = 0; i < filhos.length; i++) {
       const r = filhos[i].getBoundingClientRect();
-      if (horizontal) {
-        if (y < r.top) return i;
-        if (y <= r.bottom && x < r.left + r.width / 2) return i;
-      } else if (y < r.top + r.height / 2) {
-        return i;
-      }
+      if (y < r.top + r.height / 2) return i;
     }
     return filhos.length;
   }

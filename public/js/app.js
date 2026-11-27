@@ -649,7 +649,7 @@ $("#botao-dica").addEventListener("click", async () => {
 const PASSOS_TUTORIAL = [
   { alvo: ".painel-mapa", texto: "Este é o mapa da cidade. O ônibus amarelo é o Ludovico, e a criança desce no ponto tracejado, na frente da escola 🏫." },
   { alvo: ".painel-blocos", texto: "Aqui ficam os blocos de comando. Toque em um bloco (ou arraste) para colocar no programa." },
-  { alvo: ".painel-programa", texto: "Esta é a área do programa. O ônibus faz os blocos na ordem, da esquerda para a direita." },
+  { alvo: ".painel-programa", texto: "Esta é a área do programa. O ônibus faz os blocos na ordem, de cima para baixo." },
   { alvo: ".controles", texto: "Quando terminar, aperte Executar! Se quiser ver bloco por bloco, use o Passo a passo. E se travar, peça uma Dica." },
 ];
 let passoTutorial = 0;
