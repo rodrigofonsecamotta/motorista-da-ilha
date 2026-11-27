@@ -15,7 +15,7 @@ Este MVP segue a seção 13 do Documento de Design:
 - Bloco em execução destacado, **passo a passo**, 3 velocidades e **dicas progressivas**
 - **Estrelas** (missão / sem infrações / blocos ideais) e **passes de ônibus**
 - **Garagem** com personalização gratuita (pele, cabelo, cadeira de rodas) e loja com itens ganhos jogando
-- **Dona Graça** narra o tutorial e as missões (voz do navegador, em pt-BR)
+- **Dona Graça** apresenta o tutorial e as missões por texto (sem narração por voz)
 - Sem anúncios, sem compras com dinheiro real e sem dados pessoais (só apelido, salvo no próprio navegador)
 
 ## Arquitetura

@@ -41,7 +41,7 @@ function mostrarTela(nome) {
   if (nome !== "inicio" && !jogo.apelido) nome = "inicio";
   document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === "tela-" + nome));
   document.body.classList.toggle("em-fase", nome === "fase");
-  if (nome !== "fase") { som.pararFala(); pararExecucao(); }
+  if (nome !== "fase") pararExecucao();
   if (nome === "fases") renderFases();
   if (nome === "garagem") renderGaragem();
   window.scrollTo({ top: 0 });
@@ -181,7 +181,7 @@ function aparenciaOnibus() {
   return { cor, adesivo };
 }
 
-function falaGraca(texto, tipo = "", narrar = true) {
+function falaGraca(texto, tipo = "") {
   const el = $("#fala-graca");
   el.textContent = texto;
   $(".missao").classList.remove("aberta");
@@ -189,7 +189,6 @@ function falaGraca(texto, tipo = "", narrar = true) {
   missao.classList.remove("alerta", "festa");
   void missao.offsetWidth;
   if (tipo) missao.classList.add(tipo);
-  if (narrar) som.falar(texto);
 }
 
 function atualizarInfo(passo) {
@@ -264,12 +263,11 @@ async function abrirFase(id) {
   const nivel = catalogo.niveis.find(n => n.nivel === fase.nivel);
   const primeiraDoNivel = catalogo.fases.find(f => f.nivel === fase.nivel).id === fase.id;
   const chaveIntro = "intro-" + fase.nivel;
-  const falarMissao = () => falaGraca(`${fase.fala} Missão: ${fase.missao}`);
+  const mostrarMissao = () => falaGraca(`${fase.fala} Missão: ${fase.missao}`);
   if (primeiraDoNivel && !jogo.vistos[chaveIntro]) {
     jogo.vistos[chaveIntro] = true;
     guardar();
-    falaGraca(fase.missao, "", false);
-    som.falar(nivel.fala_intro);
+    falaGraca(fase.missao);
     const novos = (NOVOS_BLOCOS[fase.nivel] || []).map(t => BLOCOS[t]);
     abrirJanela(`<div class="graca-rosto" style="margin:0 auto 8px" aria-hidden="true">👩🏾‍🔧</div>
       <h2 id="janela-titulo">Nível ${nivel.nivel}: ${nivel.nome}</h2>
@@ -280,16 +278,15 @@ async function abrirFase(id) {
       () => {
         (NOVOS_BLOCOS[fase.nivel] || []).forEach(t => editor.destacarPaleta(t));
         if (fase.id === "1.1" && !jogo.vistos.tutorial) iniciarTutorial();
-        else falarMissao();
+        else mostrarMissao();
       });
   } else if (fase.id === "1.1" && !jogo.vistos.tutorial) {
     iniciarTutorial();
   } else {
-    falarMissao();
+    mostrarMissao();
   }
 }
 
-$("#botao-ouvir").addEventListener("click", () => som.falar($("#fala-graca").textContent));
 $("#fala-graca").addEventListener("click", () => $(".missao").classList.toggle("aberta"));
 
 // ----- execução -----
@@ -328,7 +325,7 @@ async function obterResultado() {
       statusDias = null;   // as marcas ✅/❌ dos dias só aparecem no fim da animação
       if (resultado.dia_mostrado !== dia) {
         trocarDia(resultado.dia_mostrado);
-        falaGraca(`Vou te mostrar a ${resultado.dias[dia].nome}, porque nesse dia algo não deu certo. 👀`, "", false);
+        falaGraca(`Vou te mostrar a ${resultado.dias[dia].nome}, porque nesse dia algo não deu certo. 👀`);
       } else {
         renderDias();
       }
@@ -359,13 +356,13 @@ async function tocarPasso(p) {
     const partes = [];
     if (p.subiram?.length) partes.push(`${p.subiram.join(", ")} subiu no ônibus!`);
     if (p.desceram?.length) partes.push(`${p.desceram.join(", ")} chegou!`);
-    falaGraca(partes.join(" "), "", false);
+    falaGraca(partes.join(" "));
   } else if (p.evento === "furou_sinal") {
-    falaGraca("Eita! O ônibus furou o sinal vermelho! 🚦", "alerta", false);
+    falaGraca("Eita! O ônibus furou o sinal vermelho! 🚦", "alerta");
   } else if (p.evento === "parada_errada") {
-    falaGraca("Hmm, não tinha ninguém para subir ou descer aqui. 🤔", "alerta", false);
+    falaGraca("Hmm, não tinha ninguém para subir ou descer aqui. 🤔", "alerta");
   } else if (p.evento === "esperou_verde") {
-    falaGraca("O sinal estava verde e o ônibus ficou parado! Os carros de trás buzinaram. 📯", "alerta", false);
+    falaGraca("O sinal estava verde e o ônibus ficou parado! Os carros de trás buzinaram. 📯", "alerta");
   }
   return true;
 }
@@ -393,7 +390,7 @@ async function passoAPasso() {
   if (!resultado || finalizado) {
     if (!(await obterResultado())) return pararExecucao();
     if (!executando) return;
-    falaGraca("Modo passo a passo: aperte de novo para o ônibus fazer o próximo bloco.", "", false);
+    falaGraca("Modo passo a passo: aperte de novo para o ônibus fazer o próximo bloco.");
   }
   const p = resultado.passos[indicePasso];
   if (!p) return finalizar();
@@ -486,7 +483,6 @@ function mostrarResultado({ passes, nivelConcluido }) {
 function mostrarNivelConcluido(nivel, prox) {
   const itens = nivel.itens_exclusivos.map(id => loja.find(i => i.id === id)).filter(Boolean);
   som.sucesso();
-  som.falar(`Parabéns! Você concluiu o nível ${nivel.nome}! ${nivel.curiosidade}`);
   abrirJanela(`
     <div class="grande-emoji">🏆</div>
     <h2 id="janela-titulo">Nível ${nivel.nome} concluído!</h2>
@@ -575,7 +571,6 @@ function mostrarPassoTutorial() {
   alvo.scrollIntoView({ block: "center", behavior: "smooth" });
   $("#tutorial-texto").textContent = p.texto;
   $("#tutorial-proximo").textContent = passoTutorial === PASSOS_TUTORIAL.length - 1 ? "Vamos dirigir!" : "Entendi!";
-  som.falar(p.texto);
 }
 
 $("#tutorial-proximo").addEventListener("click", () => { passoTutorial++; mostrarPassoTutorial(); });

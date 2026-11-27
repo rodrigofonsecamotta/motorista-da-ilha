@@ -1,10 +1,9 @@
-// Sons gerados na hora (Web Audio) e narração da Dona Graça (Web Speech).
+// Sons gerados na hora (Web Audio): buzina, freio, embarque e festa.
 let ctx = null;
 let ligado = true;
 
 export function setSom(v) {
   ligado = v;
-  if (!v) pararFala();
 }
 
 function audio() {
@@ -63,32 +62,4 @@ export function clique() {
 export function embarque() {
   if (!ligado) return;
   nota(660, 0, 0.08, "sine", 0.1); nota(990, 0.08, 0.12, "sine", 0.1);
-}
-
-let vozPt = null;
-function escolherVoz() {
-  if (!("speechSynthesis" in window)) return;
-  const vozes = speechSynthesis.getVoices();
-  vozPt = vozes.find(v => v.lang === "pt-BR" && /female|francisca|maria|luciana/i.test(v.name))
-       || vozes.find(v => v.lang === "pt-BR")
-       || vozes.find(v => v.lang && v.lang.startsWith("pt")) || null;
-}
-if ("speechSynthesis" in window) {
-  escolherVoz();
-  speechSynthesis.onvoiceschanged = escolherVoz;
-}
-
-export function falar(texto) {
-  if (!ligado || !("speechSynthesis" in window) || !texto) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""));
-  u.lang = "pt-BR";
-  if (vozPt) u.voice = vozPt;
-  u.rate = 1.02;
-  u.pitch = 1.1;
-  speechSynthesis.speak(u);
-}
-
-export function pararFala() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
 }
