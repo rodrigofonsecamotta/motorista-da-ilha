@@ -214,29 +214,9 @@ async function criarMapa(canvas) {
   return new Mapa(canvas);
 }
 // O 3D carrega em segundo plano: a tela inicial e a trilha aparecem sem esperar.
-let mapa = { carregar() {}, reiniciar() {}, mostrarPrevia() {}, animarPasso: async () => false, comemorar() {} };
+let mapa = { carregar() {}, reiniciar() {}, animarPasso: async () => false, comemorar() {} };
 const mapaPronto = criarMapa($("#mapa")).then(m => (mapa = m));
 
-// ----- prévia do caminho (linha fantasma antes de executar) -----
-let timerPrevia = null;
-let pedidoPrevia = 0;
-function agendarPrevia() {
-  clearTimeout(timerPrevia);
-  pedidoPrevia++;
-  mapa.mostrarPrevia(null);
-  if (!fase || !editor.programa.length) return;
-  const meu = pedidoPrevia;
-  timerPrevia = setTimeout(async () => {
-    try {
-      const r = await api("/executar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fase: fase.id, programa: editor.programa, dia, previa: true }),
-      });
-      if (meu === pedidoPrevia && !executando && !resultado) mapa.mostrarPrevia(r.passos);
-    } catch { /* programa incompleto ou sem internet: fica sem prévia */ }
-  }, 350);
-}
 const editor = new Editor({
   paleta: $("#paleta"),
   programa: $("#programa"),
@@ -253,7 +233,6 @@ const editor = new Editor({
       jogo.programas[faseBase.id] = programa;
       guardar();
     }
-    agendarPrevia();
     atualizarControles();
   },
   aoAvisar: texto => falaGraca(texto, "alerta"),
@@ -332,7 +311,6 @@ function trocarDia(i) {
   mapa.carregar(fase, aparenciaOnibus());
   renderDias();
   atualizarInfo();
-  agendarPrevia();
 }
 
 async function abrirFase(id) {
@@ -615,7 +593,6 @@ $("#botao-reiniciar").addEventListener("click", () => {
   editor.destacar(null);
   $("#info-bloco").textContent = "";
   atualizarInfo();
-  agendarPrevia();
 });
 $("#botao-limpar").addEventListener("click", () => editor.limpar());
 function mostrarVelocidade() {

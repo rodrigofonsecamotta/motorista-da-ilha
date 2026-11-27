@@ -14,8 +14,7 @@ Este MVP segue a seção 13 do Documento de Design:
 - O último programa de cada fase fica salvo no navegador
 - **Mapa em 3D** (Three.js, guardado em `public/vendor/three/`, licença MIT) com câmera fixa mostrando a ilha inteira;
   aparelhos sem WebGL usam o mapa 2D automaticamente (dá para forçar com `?2d` no endereço)
-- A rua é dividida em **casas numeradas** (1, 2, 3… à frente do ônibus = quantos `seguir` até lá) e uma
-  **prévia do caminho** aparece enquanto a criança monta o programa
+- A rua é dividida em **casas numeradas** (1, 2, 3… à frente do ônibus = quantos `seguir` até lá)
 - Visual de desenho animado: céu com nuvens, ônibus mascote com olhinhos e a lista de fases como trilha em ilhas
 - Ônibus escolar: todos os passageiros são crianças e todo ponto de entrega é uma escola (prédio com sino e bandeira no 3D);
   na parada as crianças descem pela porta, caminham até a escola e dão tchau
