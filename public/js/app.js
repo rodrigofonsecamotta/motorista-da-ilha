@@ -95,8 +95,20 @@ $("#botao-comecar").addEventListener("click", () => {
 $("#campo-apelido").addEventListener("keydown", e => { if (e.key === "Enter") $("#botao-comecar").click(); });
 
 // ---------------- lista de fases ----------------
+// Modo de teste (só neste navegador): ?liberar abre todas as fases, ?bloquear volta ao normal.
+const CHAVE_LIBERAR = "motorista-da-ilha:liberar-tudo";
+{
+  const q = new URLSearchParams(location.search);
+  try {
+    if (q.has("liberar")) localStorage.setItem(CHAVE_LIBERAR, "1");
+    if (q.has("bloquear")) localStorage.removeItem(CHAVE_LIBERAR);
+  } catch { /* navegador sem armazenamento */ }
+}
+const modoTeste = (() => { try { return localStorage.getItem(CHAVE_LIBERAR) === "1"; } catch { return false; } })();
+if (modoTeste) document.body.classList.add("modo-teste");
+
 function faseLiberada(i) {
-  return i === 0 || (jogo.estrelas[catalogo.fases[i - 1].id] || 0) > 0;
+  return modoTeste || i === 0 || (jogo.estrelas[catalogo.fases[i - 1].id] || 0) > 0;
 }
 
 

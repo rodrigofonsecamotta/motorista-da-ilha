@@ -494,3 +494,11 @@ body.arrastando-bloco, body.arrastando-bloco * { cursor: grabbing !important; us
   .inicio-cartao h1 { font-size: 34px; }
   .opcoes-linha > span { width: 100%; }
 }
+
+/* aviso do modo de teste (?liberar) */
+body.modo-teste::after {
+  content: "🔓 Modo teste: todas as fases liberadas"; position: fixed; left: 8px; bottom: 8px; z-index: 50;
+  background: #7048e8; color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 12px;
+  pointer-events: none; opacity: .9;
+}
+@media (max-width: 860px) { body.modo-teste::after { bottom: auto; top: 76px; } }
