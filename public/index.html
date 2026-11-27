@@ -52,7 +52,7 @@
       <div class="graca-rosto" aria-hidden="true">👩🏾‍🔧</div>
       <div class="missao-texto">
         <div class="missao-titulo"><span id="fase-numero">1.1</span> · <span id="fase-nome"></span></div>
-        <p id="fala-graca"></p>
+        <p id="fala-graca" title="Toque para ler tudo"></p>
       </div>
       <button class="botao pequeno" id="botao-ouvir" aria-label="Ouvir de novo">🔊</button>
     </div>
@@ -63,12 +63,16 @@
           <span id="info-turno">Turno 0</span>
           <span id="info-passageiros"></span>
         </div>
-        <div class="mapa-caixa"><canvas id="mapa"></canvas></div>
+        <div id="dias" class="dias" role="group" aria-label="Dia da semana" hidden></div>
+        <div class="mapa-caixa">
+          <canvas id="mapa" role="img" aria-label="Mapa da cidade com o ônibus"></canvas>
+          <span id="info-bloco" class="info-bloco" aria-live="polite"></span>
+        </div>
       </section>
 
       <section class="painel painel-blocos" aria-label="Caixa de blocos">
         <h3>Blocos</h3>
-        <p class="dica-uso">Toque ou arraste</p>
+        <p class="dica-uso">Toque para adicionar<span class="longo"> · segure e arraste para escolher o lugar</span></p>
         <div id="paleta" class="paleta"></div>
       </section>
 
@@ -78,20 +82,20 @@
           <span id="contador-blocos" class="contador-blocos"></span>
           <button class="botao pequeno" id="botao-limpar">🗑️ Limpar</button>
         </div>
+        <div id="aviso-alvo" class="aviso-alvo" hidden>
+          <span></span>
+          <button class="botao pequeno">Sair ↩</button>
+        </div>
         <div id="programa" class="lista lista-raiz" data-pai="raiz"></div>
       </section>
     </div>
 
     <div class="controles">
-      <button class="botao grande verde" id="botao-executar">▶ Executar</button>
-      <button class="botao" id="botao-passo">👣 Passo a passo</button>
-      <button class="botao" id="botao-reiniciar">↺ Recomeçar</button>
-      <div class="velocidade" role="group" aria-label="Velocidade">
-        <button class="botao pequeno" data-vel="lenta">🐢</button>
-        <button class="botao pequeno ativo" data-vel="normal">🚌</button>
-        <button class="botao pequeno" data-vel="rapida">🚀</button>
-      </div>
-      <button class="botao amarelo" id="botao-dica">💡 Dica</button>
+      <button class="botao grande verde" id="botao-executar"><span aria-hidden="true">▶</span> <span class="txt">Executar</span></button>
+      <button class="botao" id="botao-passo"><span aria-hidden="true">👣</span> <span class="txt longo">Passo a passo</span><span class="txt curto">Passo</span></button>
+      <button class="botao" id="botao-reiniciar"><span aria-hidden="true">↺</span> <span class="txt">Recomeçar</span></button>
+      <button class="botao" id="botao-velocidade" aria-label="Velocidade"><span class="ico" aria-hidden="true">🚌</span> <span class="txt">Normal</span></button>
+      <button class="botao amarelo" id="botao-dica"><span aria-hidden="true">💡</span> <span class="txt">Dica</span></button>
     </div>
   </main>
 
@@ -130,6 +134,8 @@
       <button class="botao verde" id="tutorial-proximo">Entendi!</button>
     </div>
   </div>
+
+  <div id="aviso-rapido" class="aviso-rapido" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
 </body>

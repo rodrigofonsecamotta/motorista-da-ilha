@@ -1,0 +1,165 @@
+{
+  "id": "3.5",
+  "nivel": 3,
+  "nome": "A volta no quarteirão",
+  "missao": "Dê a volta no quarteirão e leve todo mundo. Cada dia tem gente diferente!",
+  "fala": "Repare: a volta tem três lados iguais. Um repetir dentro de outro repetir, com um se no meio, resolve tudo!",
+  "mapa": [
+    ".....",
+    ".###.",
+    ".###.",
+    ".###.",
+    "....."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      0
+    ],
+    "dir": "L"
+  },
+  "passageiros": [],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "passageiros": [
+        {
+          "nome": "Leo",
+          "tipo": "passageiro",
+          "icone": "👦🏾",
+          "origem": [
+            2,
+            0
+          ],
+          "destino": [
+            4,
+            3
+          ],
+          "destino_nome": "Praça",
+          "destino_icone": "⛲"
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "passageiros": [
+        {
+          "nome": "Leo",
+          "tipo": "passageiro",
+          "icone": "👦🏾",
+          "origem": [
+            4,
+            1
+          ],
+          "destino": [
+            1,
+            4
+          ],
+          "destino_nome": "Praça",
+          "destino_icone": "⛲"
+        },
+        {
+          "nome": "Mia",
+          "tipo": "passageiro",
+          "icone": "👧🏽",
+          "origem": [
+            3,
+            0
+          ],
+          "destino": [
+            4,
+            4
+          ],
+          "destino_nome": "Museu",
+          "destino_icone": "🏛️"
+        }
+      ]
+    },
+    {
+      "dia": "Quarta",
+      "passageiros": [
+        {
+          "nome": "Mia",
+          "tipo": "passageiro",
+          "icone": "👧🏽",
+          "origem": [
+            4,
+            2
+          ],
+          "destino": [
+            2,
+            4
+          ],
+          "destino_nome": "Museu",
+          "destino_icone": "🏛️"
+        },
+        {
+          "nome": "Leo",
+          "tipo": "passageiro",
+          "icone": "👦🏾",
+          "origem": [
+            1,
+            0
+          ],
+          "destino": [
+            4,
+            1
+          ],
+          "destino_nome": "Praça",
+          "destino_icone": "⛲"
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 6,
+  "max_blocos": null,
+  "dicas": [
+    "Cada lado tem 4 quarteirões. Depois de cada lado, vire à direita.",
+    "Por fora: repetir 3 vezes. Por dentro: repetir 4 vezes { seguir, se tem passageiro, parar }."
+  ],
+  "solucao": [
+    {
+      "id": "s67",
+      "tipo": "repetir",
+      "n": 3,
+      "corpo": [
+        {
+          "id": "s65",
+          "tipo": "repetir",
+          "n": 4,
+          "corpo": [
+            {
+              "id": "s62",
+              "tipo": "seguir"
+            },
+            {
+              "id": "s64",
+              "tipo": "se",
+              "cond": "tem_passageiro",
+              "corpo": [
+                {
+                  "id": "s63",
+                  "tipo": "parar_no_ponto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s66",
+          "tipo": "virar_direita"
+        }
+      ]
+    }
+  ]
+}

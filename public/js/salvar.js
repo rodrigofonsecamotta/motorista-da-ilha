@@ -18,6 +18,8 @@ const PADRAO = {
   niveisConcluidos: [],
   vistos: {},              // tutoriais e falas já mostrados
   som: true,
+  velocidade: "normal",
+  programas: {},           // último programa montado em cada fase: { "1.1": [...] }
 };
 
 function clonar(o) { return JSON.parse(JSON.stringify(o)); }
@@ -31,6 +33,7 @@ export function carregar() {
         ...base, ...salvo,
         equipado: { ...base.equipado, ...(salvo.equipado || {}) },
         visual: { ...base.visual, ...(salvo.visual || {}) },
+        programas: salvo.programas && typeof salvo.programas === "object" ? salvo.programas : {},
       };
     }
   } catch { /* navegador sem armazenamento: começa do zero */ }

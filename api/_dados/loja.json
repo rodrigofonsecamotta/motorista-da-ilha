@@ -11,11 +11,13 @@
   {"id": "chapeu_palha", "nome": "Chapéu de palha", "categoria": "acessorio", "preco": 50, "icone": "👒"},
 
   {"id": "cracha_aprendiz", "nome": "Crachá Motorista Aprendiz", "categoria": "cracha", "preco": 0, "icone": "🪪", "exclusivo_nivel": 1},
+  {"id": "medalha_veterano", "nome": "Medalha de Veterano", "categoria": "cracha", "preco": 0, "icone": "🏅", "exclusivo_nivel": 3},
 
   {"id": "onibus_amarelo", "nome": "Ônibus amarelo", "categoria": "onibus", "preco": 0, "icone": "🟨", "cor": "#f5c400"},
   {"id": "onibus_verde", "nome": "Ônibus verde", "categoria": "onibus", "preco": 30, "icone": "🟩", "cor": "#2fa84f"},
   {"id": "onibus_azul", "nome": "Ônibus azul", "categoria": "onibus", "preco": 30, "icone": "🟦", "cor": "#2f7fe0"},
   {"id": "onibus_rosa", "nome": "Ônibus rosa", "categoria": "onibus", "preco": 40, "icone": "🩷", "cor": "#ec6fae"},
+  {"id": "onibus_dourado", "nome": "Ônibus dourado", "categoria": "onibus", "preco": 0, "icone": "🏆", "cor": "#e0a526", "exclusivo_nivel": 3},
 
   {"id": "adesivo_estrela", "nome": "Adesivo de estrela", "categoria": "adesivo", "preco": 25, "icone": "⭐"},
   {"id": "adesivo_coracao", "nome": "Adesivo de coração", "categoria": "adesivo", "preco": 25, "icone": "❤️"},

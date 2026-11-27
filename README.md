@@ -6,8 +6,12 @@ seguir as instruções ao pé da letra.
 
 Este MVP segue a seção 13 do Documento de Design:
 
-- **Níveis 1 (Aprendiz) e 2 (Motorista)**, com 16 fases
-- Blocos `seguir`, `virar_esquerda`, `virar_direita`, `parar_no_ponto`, `repetir(n)` e `esperar`
+- **Níveis 1 (Aprendiz), 2 (Motorista) e 3 (Veterano)**, com 22 fases
+- Blocos `seguir`, `virar_esquerda`, `virar_direita`, `parar_no_ponto`, `repetir(n)`, `esperar` e `se(condição)`
+- **Nível 3 — Condição:** cada fase tem vários dias (Segunda, Terça…) com passageiros e semáforos diferentes;
+  o mesmo programa precisa funcionar em todos, por isso o bloco `se` (tem passageiro aqui? / sinal vermelho à frente?)
+- Arrastar blocos funciona com mouse e com o dedo (segure e arraste); no celular a barra de controles fica presa embaixo
+- O último programa de cada fase fica salvo no navegador
 - Bloco em execução destacado, **passo a passo**, 3 velocidades e **dicas progressivas**
 - **Estrelas** (missão / sem infrações / blocos ideais) e **passes de ônibus**
 - **Garagem** com personalização gratuita (pele, cabelo, cadeira de rodas) e loja com itens ganhos jogando
@@ -35,7 +39,7 @@ cada passo do ônibus, e o navegador anima esses passos.
 | --- | --- |
 | `GET /api/fases` | Lista os níveis e as fases |
 | `GET /api/fases/<id>` | Dados de uma fase (sem a solução) |
-| `POST /api/executar` | `{fase, programa}` → passos, resultado e estrelas |
+| `POST /api/executar` | `{fase, programa, dia?}` → passos, resultado e estrelas (fases com dias também devolvem `dias` e `dia_mostrado`) |
 | `GET /api/dica/<id>?n=1..3` | Dica progressiva (nunca a solução inteira) |
 | `GET /api/loja` | Itens da garagem |
 
@@ -58,6 +62,9 @@ python -m unittest discover tests
 
 Copie um arquivo de `api/_dados/fases/`, mude o `id` e o mapa (`.` é rua, `#` é quarteirão) e
 escreva a `solucao`. Os testes conferem se a solução funciona e ganha 3 estrelas.
+
+Para uma fase com dias, adicione `"cenarios": [{"dia": "Segunda", "passageiros": [...]}, {"dia": "Terça", "semaforos": [...]}]`:
+cada dia substitui os campos que trouxer. Infrações: furar o sinal, parar onde não tem ninguém e esperar com o sinal da frente verde.
 
 ## Deploy
 

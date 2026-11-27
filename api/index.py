@@ -26,6 +26,7 @@ NOMES_BLOCOS = {
     "parar_no_ponto": "parar_no_ponto()",
     "esperar": "esperar()",
     "repetir": "repetir(n)",
+    "se": "se(...)",
 }
 
 app = Flask(__name__, static_folder=None)
@@ -65,12 +66,15 @@ def obter_fase(fase_id):
 
 @app.post("/api/executar")
 def executar_programa():
-    dados = request.get_json(silent=True) or {}
-    fase = FASES.get(dados.get("fase"))
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
+        return erro("Envie um JSON com a fase e o programa.")
+    fase_id = dados.get("fase")
+    fase = FASES.get(fase_id) if isinstance(fase_id, str) else None
     if not fase:
         return erro("Fase não encontrada.", 404)
     try:
-        resultado = executar(fase, dados.get("programa"))
+        resultado = executar(fase, dados.get("programa"), dia=dados.get("dia", 0))
     except ProgramaInvalido as e:
         return erro(str(e))
     return jsonify(resultado)
@@ -93,6 +97,8 @@ def dica(fase_id):
         nome = NOMES_BLOCOS[primeiro["tipo"]]
         if primeiro["tipo"] == "repetir":
             nome = f"repetir({primeiro['n']})"
+        elif primeiro["tipo"] == "se":
+            nome = f"se({primeiro['cond']})"
         return jsonify({"nivel": 2, "texto": f"O primeiro bloco do programa é {nome}.", "bloco": primeiro["tipo"]})
     indice = 0 if n == 1 else min(len(dicas) - 1, 1)
     return jsonify({"nivel": n, "texto": dicas[indice] if dicas else "Tente o Passo a passo!"})

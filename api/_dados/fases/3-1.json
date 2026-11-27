@@ -1,0 +1,122 @@
+{
+  "id": "3.1",
+  "nivel": 3,
+  "nome": "Quem está no ponto?",
+  "missao": "Leve a Dona Lúcia até a Feira. Cada dia ela espera num ponto diferente!",
+  "fala": "Bem-vinda ao Centro! Aqui cada dia é diferente. Use o bloco SE: se tem passageiro aqui, pare no ponto. Assim o mesmo programa funciona na segunda, na terça e na quarta!",
+  "mapa": [
+    "#######",
+    ".......",
+    "#######"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "passageiros": [
+        {
+          "nome": "Dona Lúcia",
+          "tipo": "passageiro",
+          "icone": "👵🏽",
+          "origem": [
+            2,
+            1
+          ],
+          "destino": [
+            6,
+            1
+          ],
+          "destino_nome": "Feira",
+          "destino_icone": "🍎"
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "passageiros": [
+        {
+          "nome": "Dona Lúcia",
+          "tipo": "passageiro",
+          "icone": "👵🏽",
+          "origem": [
+            4,
+            1
+          ],
+          "destino": [
+            6,
+            1
+          ],
+          "destino_nome": "Feira",
+          "destino_icone": "🍎"
+        }
+      ]
+    },
+    {
+      "dia": "Quarta",
+      "passageiros": [
+        {
+          "nome": "Dona Lúcia",
+          "tipo": "passageiro",
+          "icone": "👵🏽",
+          "origem": [
+            3,
+            1
+          ],
+          "destino": [
+            6,
+            1
+          ],
+          "destino_nome": "Feira",
+          "destino_icone": "🍎"
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 4,
+  "max_blocos": null,
+  "dicas": [
+    "Em cada quarteirão o ônibus anda um pouco e pergunta: tem passageiro aqui?",
+    "Coloque um bloco se dentro do repetir, e o parar no ponto dentro do se."
+  ],
+  "solucao": [
+    {
+      "id": "s4",
+      "tipo": "repetir",
+      "n": 6,
+      "corpo": [
+        {
+          "id": "s1",
+          "tipo": "seguir"
+        },
+        {
+          "id": "s3",
+          "tipo": "se",
+          "cond": "tem_passageiro",
+          "corpo": [
+            {
+              "id": "s2",
+              "tipo": "parar_no_ponto"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

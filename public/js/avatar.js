@@ -65,7 +65,10 @@ export function avatarSvg(visual, equipado, loja) {
     ? `<g><circle cx="58" cy="190" r="26" fill="none" stroke="#555" stroke-width="7"/><circle cx="142" cy="190" r="26" fill="none" stroke="#555" stroke-width="7"/>
          <rect x="44" y="160" width="112" height="10" rx="5" fill="#777"/></g>`
     : "";
-  const cracha = equipado.cracha
+  const cracha = equipado.cracha === "medalha_veterano"
+    ? `<path d="M120 138 L126 160 L132 138 Z" fill="#2f7fe0"/><path d="M132 138 L138 160 L144 138 Z" fill="#e04848"/>
+       <circle cx="132" cy="168" r="12" fill="#f5c400" stroke="#c99400" stroke-width="3"/><path d="M132 161 l2.4 4.8 5.2.8-3.8 3.6.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.6 5.2-.8z" fill="#fff6c9"/>`
+    : equipado.cracha
     ? `<rect x="118" y="152" width="22" height="28" rx="4" fill="#fff" stroke="#f5c400" stroke-width="3"/><circle cx="129" cy="162" r="5" fill="#2f7fe0"/>`
     : "";
   const cabeloAtras = visual.cabelo === "longo" ? cabeloSvg("longo", visual.corCabelo) : "";

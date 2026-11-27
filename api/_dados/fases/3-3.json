@@ -1,0 +1,115 @@
+{
+  "id": "3.3",
+  "nivel": 3,
+  "nome": "O sinal que muda",
+  "missao": "Leve a Marina até o Cinema sem furar o sinal. Ele muda a cada dia!",
+  "fala": "O semáforo do Centro é imprevisível! Use o se com a pergunta: o sinal à frente está vermelho? Se estiver, espere.",
+  "mapa": [
+    "#######",
+    ".......",
+    "#######"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Marina",
+      "tipo": "passageiro",
+      "icone": "👩🏾",
+      "origem": null,
+      "destino": [
+        6,
+        1
+      ],
+      "destino_nome": "Cinema",
+      "destino_icone": "🎬"
+    }
+  ],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "semaforos": [
+        {
+          "pos": [
+            4,
+            1
+          ],
+          "vermelho_ate": 4
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "semaforos": [
+        {
+          "pos": [
+            4,
+            1
+          ],
+          "vermelho_ate": 0
+        }
+      ]
+    },
+    {
+      "dia": "Quarta",
+      "semaforos": [
+        {
+          "pos": [
+            4,
+            1
+          ],
+          "vermelho_ate": 2
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 5,
+  "max_blocos": null,
+  "dicas": [
+    "Antes de cada seguir, olhe o sinal à frente.",
+    "Dentro do repetir: primeiro se o sinal está vermelho, esperar. Depois, seguir."
+  ],
+  "solucao": [
+    {
+      "id": "s35",
+      "tipo": "repetir",
+      "n": 6,
+      "corpo": [
+        {
+          "id": "s33",
+          "tipo": "se",
+          "cond": "sinal_vermelho",
+          "corpo": [
+            {
+              "id": "s32",
+              "tipo": "esperar"
+            }
+          ]
+        },
+        {
+          "id": "s34",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s36",
+      "tipo": "parar_no_ponto"
+    }
+  ]
+}

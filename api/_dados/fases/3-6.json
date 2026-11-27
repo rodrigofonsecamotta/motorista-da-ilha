@@ -1,0 +1,195 @@
+{
+  "id": "3.6",
+  "nivel": 3,
+  "nome": "Grande final do Centro",
+  "missao": "Dê a volta, leve os passageiros e respeite o sinal, em todos os dias!",
+  "fala": "O grande desafio do Centro! Passageiros diferentes e um sinal que muda. Junte tudo o que você aprendeu.",
+  "mapa": [
+    ".....",
+    ".###.",
+    ".###.",
+    ".###.",
+    "....."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      0
+    ],
+    "dir": "L"
+  },
+  "passageiros": [],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "passageiros": [
+        {
+          "nome": "Leo",
+          "tipo": "passageiro",
+          "icone": "👦🏾",
+          "origem": [
+            2,
+            0
+          ],
+          "destino": [
+            4,
+            3
+          ],
+          "destino_nome": "Praça",
+          "destino_icone": "⛲"
+        }
+      ],
+      "semaforos": [
+        {
+          "pos": [
+            2,
+            4
+          ],
+          "vermelho_ate": 15
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "passageiros": [
+        {
+          "nome": "Leo",
+          "tipo": "passageiro",
+          "icone": "👦🏾",
+          "origem": [
+            4,
+            1
+          ],
+          "destino": [
+            1,
+            4
+          ],
+          "destino_nome": "Praça",
+          "destino_icone": "⛲"
+        },
+        {
+          "nome": "Mia",
+          "tipo": "passageiro",
+          "icone": "👧🏽",
+          "origem": [
+            3,
+            0
+          ],
+          "destino": [
+            4,
+            4
+          ],
+          "destino_nome": "Museu",
+          "destino_icone": "🏛️"
+        }
+      ],
+      "semaforos": [
+        {
+          "pos": [
+            2,
+            4
+          ],
+          "vermelho_ate": 14
+        }
+      ]
+    },
+    {
+      "dia": "Quarta",
+      "passageiros": [
+        {
+          "nome": "Mia",
+          "tipo": "passageiro",
+          "icone": "👧🏽",
+          "origem": [
+            1,
+            0
+          ],
+          "destino": [
+            3,
+            4
+          ],
+          "destino_nome": "Museu",
+          "destino_icone": "🏛️"
+        }
+      ],
+      "semaforos": [
+        {
+          "pos": [
+            2,
+            4
+          ],
+          "vermelho_ate": 0
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 9,
+  "max_blocos": null,
+  "dicas": [
+    "É a volta no quarteirão, mas antes de cada seguir você precisa olhar o sinal.",
+    "Por dentro do repetir 4: repetir 2 { se vermelho, esperar }, seguir, se tem passageiro, parar."
+  ],
+  "solucao": [
+    {
+      "id": "s85",
+      "tipo": "repetir",
+      "n": 3,
+      "corpo": [
+        {
+          "id": "s83",
+          "tipo": "repetir",
+          "n": 4,
+          "corpo": [
+            {
+              "id": "s79",
+              "tipo": "repetir",
+              "n": 2,
+              "corpo": [
+                {
+                  "id": "s78",
+                  "tipo": "se",
+                  "cond": "sinal_vermelho",
+                  "corpo": [
+                    {
+                      "id": "s77",
+                      "tipo": "esperar"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "s80",
+              "tipo": "seguir"
+            },
+            {
+              "id": "s82",
+              "tipo": "se",
+              "cond": "tem_passageiro",
+              "corpo": [
+                {
+                  "id": "s81",
+                  "tipo": "parar_no_ponto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s84",
+          "tipo": "virar_direita"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "3.4",
+  "nivel": 3,
+  "nome": "Sinal demorado",
+  "missao": "Leve o Seu Jorge até o Hospital. Às vezes o sinal demora dois turnos!",
+  "fala": "Este sinal às vezes fica vermelho por mais tempo. Um se só espera uma vez... E se você repetir a pergunta?",
+  "mapa": [
+    ".......",
+    ".######",
+    ".######"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      2
+    ],
+    "dir": "N"
+  },
+  "passageiros": [
+    {
+      "nome": "Seu Jorge",
+      "tipo": "passageiro",
+      "icone": "👨🏿‍🦳",
+      "origem": null,
+      "destino": [
+        6,
+        0
+      ],
+      "destino_nome": "Hospital",
+      "destino_icone": "🏥"
+    }
+  ],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "semaforos": [
+        {
+          "pos": [
+            3,
+            0
+          ],
+          "vermelho_ate": 7
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "semaforos": [
+        {
+          "pos": [
+            3,
+            0
+          ],
+          "vermelho_ate": 6
+        }
+      ]
+    },
+    {
+      "dia": "Quarta",
+      "semaforos": [
+        {
+          "pos": [
+            3,
+            0
+          ],
+          "vermelho_ate": 0
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 9,
+  "max_blocos": null,
+  "dicas": [
+    "Coloque um repetir em volta do se para perguntar duas vezes.",
+    "Na avenida: repetir 6 vezes { repetir 2 vezes { se vermelho, esperar }, seguir }."
+  ],
+  "solucao": [
+    {
+      "id": "s44",
+      "tipo": "repetir",
+      "n": 2,
+      "corpo": [
+        {
+          "id": "s43",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s45",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s50",
+      "tipo": "repetir",
+      "n": 6,
+      "corpo": [
+        {
+          "id": "s48",
+          "tipo": "repetir",
+          "n": 2,
+          "corpo": [
+            {
+              "id": "s47",
+              "tipo": "se",
+              "cond": "sinal_vermelho",
+              "corpo": [
+                {
+                  "id": "s46",
+                  "tipo": "esperar"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s49",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s51",
+      "tipo": "parar_no_ponto"
+    }
+  ]
+}

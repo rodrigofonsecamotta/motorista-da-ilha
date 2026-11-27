@@ -1,0 +1,159 @@
+{
+  "id": "3.2",
+  "nivel": 3,
+  "nome": "Dois passageiros",
+  "missao": "Leve o Caio e a Bia aos seus destinos. Eles mudam de ponto todo dia!",
+  "fala": "Agora são dois passageiros, e a rua faz uma curva. O se funciona igualzinho depois da curva!",
+  "mapa": [
+    "#######",
+    ".......",
+    "######.",
+    "######."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [],
+  "semaforos": [],
+  "cenarios": [
+    {
+      "dia": "Segunda",
+      "passageiros": [
+        {
+          "nome": "Caio",
+          "tipo": "passageiro",
+          "icone": "🧒🏽",
+          "origem": [
+            2,
+            1
+          ],
+          "destino": [
+            6,
+            3
+          ],
+          "destino_nome": "Escola",
+          "destino_icone": "🏫"
+        },
+        {
+          "nome": "Bia",
+          "tipo": "passageiro",
+          "icone": "👧🏻",
+          "origem": [
+            5,
+            1
+          ],
+          "destino": [
+            6,
+            2
+          ],
+          "destino_nome": "Biblioteca",
+          "destino_icone": "📚"
+        }
+      ]
+    },
+    {
+      "dia": "Terça",
+      "passageiros": [
+        {
+          "nome": "Caio",
+          "tipo": "passageiro",
+          "icone": "🧒🏽",
+          "origem": [
+            4,
+            1
+          ],
+          "destino": [
+            6,
+            2
+          ],
+          "destino_nome": "Biblioteca",
+          "destino_icone": "📚"
+        },
+        {
+          "nome": "Bia",
+          "tipo": "passageiro",
+          "icone": "👧🏻",
+          "origem": [
+            6,
+            1
+          ],
+          "destino": [
+            6,
+            3
+          ],
+          "destino_nome": "Escola",
+          "destino_icone": "🏫"
+        }
+      ]
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar",
+    "se"
+  ],
+  "blocos_ideais": 9,
+  "max_blocos": null,
+  "dicas": [
+    "Divida o caminho em dois pedaços: antes e depois da curva.",
+    "Os dois pedaços usam o mesmo truque: seguir e depois se tem passageiro, parar."
+  ],
+  "solucao": [
+    {
+      "id": "s14",
+      "tipo": "repetir",
+      "n": 6,
+      "corpo": [
+        {
+          "id": "s11",
+          "tipo": "seguir"
+        },
+        {
+          "id": "s13",
+          "tipo": "se",
+          "cond": "tem_passageiro",
+          "corpo": [
+            {
+              "id": "s12",
+              "tipo": "parar_no_ponto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s19",
+      "tipo": "repetir",
+      "n": 2,
+      "corpo": [
+        {
+          "id": "s16",
+          "tipo": "seguir"
+        },
+        {
+          "id": "s18",
+          "tipo": "se",
+          "cond": "tem_passageiro",
+          "corpo": [
+            {
+              "id": "s17",
+              "tipo": "parar_no_ponto"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

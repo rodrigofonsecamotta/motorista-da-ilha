@@ -7,6 +7,10 @@ o resultado da missão e as estrelas conquistadas.
 Formato de um bloco:
     {"id": "b1", "tipo": "seguir"}
     {"id": "b2", "tipo": "repetir", "n": 3, "corpo": [ ...blocos... ]}
+    {"id": "b3", "tipo": "se", "cond": "sinal_vermelho", "corpo": [ ...blocos... ]}
+
+Uma fase pode ter "cenarios" (dias da semana): cada um troca os passageiros e/ou
+os semáforos. O programa precisa funcionar em todos — é isso que dá sentido ao bloco "se".
 """
 
 DIRECOES = ["N", "L", "S", "O"]  # norte, leste, sul, oeste
@@ -19,9 +23,13 @@ BLOCOS_CONHECIDOS = {
     "parar_no_ponto",
     "esperar",
     "repetir",
+    "se",
 }
+CONTEINERES = {"repetir", "se"}
+CONDICOES = {"tem_passageiro", "sinal_vermelho"}
 
-MAX_PASSOS = 300
+MAX_PASSOS = 400
+MAX_TRABALHO = 20000  # voltas de laço + blocos visitados (evita programas que travam o servidor)
 MAX_BLOCOS = 80
 MAX_PROFUNDIDADE = 4
 MAX_REPETIR = 20
@@ -36,20 +44,24 @@ class _FimDaExecucao(Exception):
 
 
 def contar_blocos(programa):
-    """Cada bloco conta 1, inclusive o repetir e os blocos dentro dele."""
-    return sum(1 + contar_blocos(b.get("corpo", [])) for b in programa)
+    """Cada bloco conta 1, inclusive o repetir/se e os blocos dentro dele."""
+    return sum(1 + (contar_blocos(b.get("corpo") or []) if b.get("tipo") in CONTEINERES else 0) for b in programa)
 
 
-def validar(programa, liberados, profundidade=0):
+def validar(programa, liberados, profundidade=0, total=None):
+    total = total if total is not None else [0]
     if not isinstance(programa, list):
         raise ProgramaInvalido("O programa precisa ser uma lista de blocos.")
+    total[0] += len(programa)
+    if total[0] > MAX_BLOCOS:
+        raise ProgramaInvalido("Programa grande demais.")
     if profundidade > MAX_PROFUNDIDADE:
         raise ProgramaInvalido("Tem repetir demais um dentro do outro.")
     for bloco in programa:
         if not isinstance(bloco, dict):
             raise ProgramaInvalido("Bloco inválido.")
         tipo = bloco.get("tipo")
-        if tipo not in BLOCOS_CONHECIDOS:
+        if not isinstance(tipo, str) or tipo not in BLOCOS_CONHECIDOS:
             raise ProgramaInvalido(f"Bloco desconhecido: {tipo}")
         if tipo not in liberados:
             raise ProgramaInvalido(f"O bloco {tipo} ainda não foi liberado nesta fase.")
@@ -59,7 +71,10 @@ def validar(programa, liberados, profundidade=0):
             n = bloco.get("n")
             if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= MAX_REPETIR:
                 raise ProgramaInvalido(f"O repetir aceita de 1 a {MAX_REPETIR} vezes.")
-            validar(bloco.get("corpo", []), liberados, profundidade + 1)
+        if tipo == "se" and (not isinstance(bloco.get("cond"), str) or bloco["cond"] not in CONDICOES):
+            raise ProgramaInvalido("Escolha uma condição para o bloco se.")
+        if tipo in CONTEINERES:
+            validar(bloco.get("corpo", []), liberados, profundidade + 1, total)
 
 
 class Simulacao:
@@ -76,6 +91,7 @@ class Simulacao:
         self.passos = []
         self.infracoes = []
         self.falha = None
+        self.trabalho = 0
 
     # ----- consultas ao mapa -----
     def eh_rua(self, x, y):
@@ -84,6 +100,20 @@ class Simulacao:
     def sinal_vermelho(self, x, y):
         return any(
             s["pos"] == [x, y] and self.turno < s["vermelho_ate"] for s in self.semaforos
+        )
+
+    def a_frente(self):
+        dx, dy = DELTA[self.dir]
+        return self.x + dx, self.y + dy
+
+    def avaliar(self, cond):
+        if cond == "sinal_vermelho":
+            return self.sinal_vermelho(*self.a_frente())
+        aqui = [self.x, self.y]
+        return any(
+            (p["estado"] == "esperando" and p["origem"] == aqui)
+            or (p["estado"] == "a_bordo" and p["destino"] == aqui)
+            for p in self.passageiros
         )
 
     # ----- registro -----
@@ -112,13 +142,23 @@ class Simulacao:
 
     def executar_bloco(self, bloco):
         tipo = bloco["tipo"]
+        self.trabalho += 1
+        if len(self.passos) >= MAX_PASSOS or self.trabalho > MAX_TRABALHO:
+            self.falhar(bloco, "limite", "O ônibus andou demais e ficou sem combustível!")
+
         if tipo == "repetir":
             for _ in range(bloco["n"]):
+                self.trabalho += 1
                 self.executar_lista(bloco.get("corpo", []))
             return
 
-        if len(self.passos) >= MAX_PASSOS:
-            self.falhar(bloco, "limite", "O ônibus andou demais e ficou sem combustível!")
+        if tipo == "se":
+            # Olhar a condição não gasta turno, mas vira um passo para o front mostrar a pergunta.
+            valor = self.avaliar(bloco["cond"])
+            self.registrar(bloco, "condicao", cond=bloco["cond"], valor=valor)
+            if valor:
+                self.executar_lista(bloco.get("corpo", []))
+            return
 
         extra = {}
         if tipo == "seguir":
@@ -157,7 +197,13 @@ class Simulacao:
                 self.infracoes.append({"tipo": "parada_errada", "bloco": bloco["id"]})
                 extra["evento"] = "parada_errada"
 
-        # "esperar" não muda nada: só passa o turno.
+        elif tipo == "esperar":
+            # Esperar só passa o turno. Mas parar com o sinal da frente VERDE atrapalha o trânsito.
+            ax, ay = self.a_frente()
+            tem_sinal = any(s["pos"] == [ax, ay] for s in self.semaforos)
+            if tem_sinal and not self.sinal_vermelho(ax, ay):
+                self.infracoes.append({"tipo": "esperou_verde", "bloco": bloco["id"]})
+                extra["evento"] = "esperou_verde"
 
         self.registrar(bloco, tipo, **extra)
         self.turno += 1
@@ -166,22 +212,31 @@ class Simulacao:
 MENSAGENS_INFRACAO = {
     "furou_sinal": "furou o sinal vermelho",
     "parada_errada": "parou onde não tinha ninguém",
+    "esperou_verde": "ficou parado com o sinal verde",
 }
 
 
-def executar(fase, programa):
-    """Executa o programa na fase e devolve o resultado completo."""
+def _validar_programa(fase, programa):
     liberados = set(fase["blocos_liberados"])
     validar(programa, liberados)
     total = contar_blocos(programa)
     if total == 0:
         raise ProgramaInvalido("Coloque pelo menos um bloco no programa.")
-    if total > MAX_BLOCOS:
-        raise ProgramaInvalido("Programa grande demais.")
     limite = fase.get("max_blocos")
     if limite and total > limite:
         raise ProgramaInvalido(f"Nesta fase você pode usar no máximo {limite} blocos.")
+    return total
 
+
+def cenarios(fase):
+    """Lista de versões da fase (uma por dia). Fases sem cenários têm uma só."""
+    lista = fase.get("cenarios")
+    if not lista:
+        return [fase]
+    return [{**fase, **c} for c in lista]
+
+
+def _simular(fase, programa, total):
     sim = Simulacao(fase)
     try:
         sim.executar_lista(programa)
@@ -228,3 +283,36 @@ def executar(fase, programa):
 
     resultado.update(sucesso=True, estrelas=estrelas, motivo="ok", mensagem=msg)
     return resultado
+
+
+def executar(fase, programa, dia=0):
+    """Executa o programa em todos os dias da fase e devolve o resultado combinado.
+
+    Os passos devolvidos são os do primeiro dia que deu errado (para a criança ver o
+    problema) ou, se tudo deu certo, os do dia que ela estava olhando (`dia`)."""
+    total = _validar_programa(fase, programa)
+    versoes = cenarios(fase)
+    resultados = [_simular(v, programa, total) for v in versoes]
+    if len(versoes) == 1:
+        return resultados[0]
+
+    if not isinstance(dia, int) or isinstance(dia, bool) or not 0 <= dia < len(versoes):
+        dia = 0
+    pior = min(range(len(resultados)), key=lambda i: (resultados[i]["estrelas"], i != dia))
+    mostrar = pior if resultados[pior]["estrelas"] < resultados[dia]["estrelas"] else dia
+    final = dict(resultados[mostrar])
+    final["estrelas"] = resultados[pior]["estrelas"]
+    final["sucesso"] = all(r["sucesso"] for r in resultados)
+    nome = versoes[mostrar]["dia"]
+    if final["estrelas"] == 3:
+        final["mensagem"] = "Perfeito! O programa funcionou em todos os dias, com o menor número de blocos!"
+    elif not final["sucesso"]:
+        final["mensagem"] = f"Na {nome} não deu certo: {resultados[mostrar]['mensagem']}"
+    elif final["estrelas"] == 1:
+        final["mensagem"] = f"Funcionou todos os dias! Mas na {versoes[pior]['dia']} {resultados[pior]['mensagem'][len('Missão cumprida, mas '):]}"
+    else:
+        final["mensagem"] = f"Funcionou todos os dias! {resultados[pior]['mensagem'][len('Muito bem! '):]}"
+    final["dia_mostrado"] = mostrar
+    final["dias"] = [{"nome": v["dia"], "sucesso": r["sucesso"], "estrelas": r["estrelas"]}
+                     for v, r in zip(versoes, resultados)]
+    return final
