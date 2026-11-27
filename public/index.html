@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motorista da Ilha</title>
+  <meta name="description" content="Jogo educativo de lógica de programação para crianças de 8 a 10 anos.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <button class="logo" data-ir="fases" aria-label="Ir para as fases">🚌 <span>Motorista da Ilha</span></button>
+    <div class="topo-direita">
+      <div class="passes" title="Passes de ônibus"><span aria-hidden="true">🎫</span> <b id="contador-passes">0</b> <small>passes</small></div>
+      <button class="botao-topo" data-ir="fases">🗺️ <span>Fases</span></button>
+      <button class="botao-topo" data-ir="garagem">🏠 <span>Garagem</span></button>
+      <button class="botao-topo" id="botao-som" aria-label="Ligar ou desligar a narração">🔊</button>
+    </div>
+  </header>
+
+  <!-- ===== INÍCIO ===== -->
+  <main id="tela-inicio" class="tela ativa">
+    <div class="inicio-cartao">
+      <div class="inicio-onibus" aria-hidden="true">🚌</div>
+      <h1>Motorista da Ilha</h1>
+      <p class="inicio-sub">Monte programas com blocos e leve os passageiros pela cidade!</p>
+      <div class="graca-fala grande">
+        <div class="graca-rosto" aria-hidden="true">👩🏾‍🔧</div>
+        <p>Olá! Eu sou a <b>Dona Graça</b>, chefe da garagem. Qual vai ser o seu apelido de motorista?</p>
+      </div>
+      <label class="campo-apelido">
+        <span>Seu apelido</span>
+        <input id="campo-apelido" maxlength="16" autocomplete="off" placeholder="Ex.: Capitã Lua">
+      </label>
+      <p class="aviso-privacidade">Use só um apelido, nunca seu nome completo.</p>
+      <button id="botao-comecar" class="botao grande verde">Vamos dirigir! ▶</button>
+    </div>
+  </main>
+
+  <!-- ===== FASES ===== -->
+  <main id="tela-fases" class="tela">
+    <h2 class="titulo-tela">Escolha uma fase, <span id="nome-motorista">motorista</span>!</h2>
+    <div id="lista-niveis"></div>
+  </main>
+
+  <!-- ===== FASE ===== -->
+  <main id="tela-fase" class="tela">
+    <div class="missao">
+      <div class="graca-rosto" aria-hidden="true">👩🏾‍🔧</div>
+      <div class="missao-texto">
+        <div class="missao-titulo"><span id="fase-numero">1.1</span> · <span id="fase-nome"></span></div>
+        <p id="fala-graca"></p>
+      </div>
+      <button class="botao pequeno" id="botao-ouvir" aria-label="Ouvir de novo">🔊</button>
+    </div>
+
+    <div class="area-jogo">
+      <section class="painel painel-mapa" aria-label="Mapa">
+        <div class="mapa-topo">
+          <span id="info-turno">Turno 0</span>
+          <span id="info-passageiros"></span>
+        </div>
+        <div class="mapa-caixa"><canvas id="mapa"></canvas></div>
+      </section>
+
+      <section class="painel painel-blocos" aria-label="Caixa de blocos">
+        <h3>Blocos</h3>
+        <p class="dica-uso">Toque ou arraste</p>
+        <div id="paleta" class="paleta"></div>
+      </section>
+
+      <section class="painel painel-programa" aria-label="Programa">
+        <div class="programa-topo">
+          <h3>Programa</h3>
+          <span id="contador-blocos" class="contador-blocos"></span>
+          <button class="botao pequeno" id="botao-limpar">🗑️ Limpar</button>
+        </div>
+        <div id="programa" class="lista lista-raiz" data-pai="raiz"></div>
+      </section>
+    </div>
+
+    <div class="controles">
+      <button class="botao grande verde" id="botao-executar">▶ Executar</button>
+      <button class="botao" id="botao-passo">👣 Passo a passo</button>
+      <button class="botao" id="botao-reiniciar">↺ Recomeçar</button>
+      <div class="velocidade" role="group" aria-label="Velocidade">
+        <button class="botao pequeno" data-vel="lenta">🐢</button>
+        <button class="botao pequeno ativo" data-vel="normal">🚌</button>
+        <button class="botao pequeno" data-vel="rapida">🚀</button>
+      </div>
+      <button class="botao amarelo" id="botao-dica">💡 Dica</button>
+    </div>
+  </main>
+
+  <!-- ===== GARAGEM ===== -->
+  <main id="tela-garagem" class="tela">
+    <h2 class="titulo-tela">Garagem</h2>
+    <div class="garagem">
+      <section class="painel garagem-preview">
+        <div id="preview-avatar" class="preview-avatar"></div>
+        <canvas id="preview-onibus" width="320" height="180"></canvas>
+        <button class="botao pequeno" id="botao-testar-buzina">📯 Testar buzina</button>
+      </section>
+      <section class="painel garagem-opcoes">
+        <h3>Seu motorista</h3>
+        <div class="opcoes-linha"><span>Tom de pele</span><div id="opcoes-pele" class="opcoes"></div></div>
+        <div class="opcoes-linha"><span>Cabelo</span><div id="opcoes-cabelo" class="opcoes"></div></div>
+        <div class="opcoes-linha"><span>Cor do cabelo</span><div id="opcoes-cor-cabelo" class="opcoes"></div></div>
+        <div class="opcoes-linha"><span>Cadeira de rodas</span><div id="opcoes-cadeira" class="opcoes"></div></div>
+        <h3>Loja e vitrine <small>(tudo se ganha jogando)</small></h3>
+        <div id="loja" class="loja"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== JANELAS ===== -->
+  <div id="janela" class="janela-fundo" hidden>
+    <div class="janela" role="dialog" aria-modal="true" aria-labelledby="janela-titulo">
+      <div id="janela-conteudo"></div>
+    </div>
+  </div>
+
+  <div id="tutorial" class="tutorial" hidden>
+    <div class="tutorial-balao">
+      <div class="graca-rosto" aria-hidden="true">👩🏾‍🔧</div>
+      <p id="tutorial-texto"></p>
+      <button class="botao verde" id="tutorial-proximo">Entendi!</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

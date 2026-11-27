@@ -1,0 +1,76 @@
+{
+  "id": "1.3",
+  "nivel": 1,
+  "nome": "Primeiro dia de trabalho",
+  "missao": "Busque a Ana no ponto e deixe ela na Escola, logo depois da esquina à direita.",
+  "fala": "Hoje você vai buscar sua primeira passageira! Pare no ponto da Ana para ela subir, e pare de novo na escola para ela descer.",
+  "mapa": [
+    "#####",
+    "....#",
+    "##.##",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Ana",
+      "tipo": "estudante",
+      "icone": "👧🏻",
+      "origem": [
+        2,
+        1
+      ],
+      "destino": [
+        2,
+        2
+      ],
+      "destino_nome": "Escola",
+      "destino_icone": "🏫"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 6,
+  "dicas": [
+    "Primeiro vá até o ponto onde a Ana está.",
+    "Você vai precisar parar no ponto duas vezes."
+  ],
+  "solucao": [
+    {
+      "id": "s11",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s12",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s13",
+      "tipo": "parar_no_ponto"
+    },
+    {
+      "id": "s14",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s15",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s16",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

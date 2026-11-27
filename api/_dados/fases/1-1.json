@@ -1,0 +1,64 @@
+{
+  "id": "1.1",
+  "nivel": 1,
+  "nome": "Saindo da garagem",
+  "missao": "Leve o Seu Antônio até a Padaria.",
+  "fala": "Bom dia! Eu sou a Dona Graça, chefe da garagem. O Seu Antônio já está no ônibus. Siga em frente até a padaria e pare no ponto!",
+  "mapa": [
+    "#####",
+    ".....",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Seu Antônio",
+      "tipo": "trabalhador",
+      "icone": "👨🏾‍🔧",
+      "origem": null,
+      "destino": [
+        3,
+        1
+      ],
+      "destino_nome": "Padaria",
+      "destino_icone": "🥖"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 4,
+  "dicas": [
+    "Conte quantos quarteirões faltam até a padaria.",
+    "Depois de chegar, use o bloco de parar no ponto."
+  ],
+  "solucao": [
+    {
+      "id": "s1",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s2",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s3",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s4",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

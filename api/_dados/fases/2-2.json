@@ -1,0 +1,88 @@
+{
+  "id": "2.2",
+  "nivel": 2,
+  "nome": "Esperando o sinal",
+  "missao": "Leve a Marina até o Cinema sem furar o sinal vermelho.",
+  "fala": "Olha o semáforo! Quando estiver vermelho, use o bloco esperar. Cada bloco que o ônibus faz leva um turno, e o sinal fica verde depois de 3 turnos.",
+  "mapa": [
+    "#####",
+    ".....",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Marina",
+      "tipo": "trabalhadora",
+      "icone": "👩🏾",
+      "origem": null,
+      "destino": [
+        4,
+        1
+      ],
+      "destino_nome": "Cinema",
+      "destino_icone": "🎬"
+    }
+  ],
+  "semaforos": [
+    {
+      "pos": [
+        2,
+        1
+      ],
+      "vermelho_ate": 3
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 6,
+  "dicas": [
+    "Ande até a frente do sinal e espere ele ficar verde.",
+    "Você também pode repetir o bloco esperar!"
+  ],
+  "solucao": [
+    {
+      "id": "s67",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s69",
+      "tipo": "repetir",
+      "n": 2,
+      "corpo": [
+        {
+          "id": "s68",
+          "tipo": "esperar"
+        }
+      ]
+    },
+    {
+      "id": "s71",
+      "tipo": "repetir",
+      "n": 3,
+      "corpo": [
+        {
+          "id": "s70",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s72",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "max_blocos": null
+}

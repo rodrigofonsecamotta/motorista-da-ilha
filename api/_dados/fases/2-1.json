@@ -1,0 +1,65 @@
+{
+  "id": "2.1",
+  "nivel": 2,
+  "nome": "O bloco mágico",
+  "missao": "Leve o Davi até a Sorveteria usando o bloco repetir.",
+  "fala": "Bem-vindo à Grande Avenida! Aqui as ruas são compridas. O bloco repetir faz os blocos de dentro dele acontecerem várias vezes.",
+  "mapa": [
+    "#####",
+    ".....",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Davi",
+      "tipo": "estudante",
+      "icone": "👦🏻",
+      "origem": null,
+      "destino": [
+        4,
+        1
+      ],
+      "destino_nome": "Sorveteria",
+      "destino_icone": "🍦"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 3,
+  "dicas": [
+    "Coloque o bloco seguir dentro do repetir.",
+    "Quantas vezes o ônibus precisa seguir?"
+  ],
+  "solucao": [
+    {
+      "id": "s65",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s64",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s66",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

@@ -1,0 +1,570 @@
+// Motorista da Ilha — telas, execução do programa, estrelas, passes e garagem.
+import { carregar, salvar } from "./salvar.js";
+import * as som from "./som.js";
+import { Mapa } from "./mapa.js";
+import { Editor } from "./editor.js";
+import { avatarSvg, desenharOnibus, PELES, CABELOS, CORES_CABELO } from "./avatar.js";
+
+const $ = s => document.querySelector(s);
+const jogo = carregar();
+const VELOCIDADES = { lenta: 750, normal: 420, rapida: 160 };
+
+let catalogo = { niveis: [], fases: [] };
+let loja = [];
+let fase = null;
+let resultado = null;
+let indicePasso = 0;
+let executando = false;
+let nivelDica = 0;
+let velocidade = "normal";
+let finalizado = false;
+
+som.setSom(jogo.som);
+
+// ---------------- servidor ----------------
+async function api(caminho, opcoes) {
+  const r = await fetch("/api" + caminho, opcoes);
+  const dados = await r.json().catch(() => ({ erro: "Resposta inválida do servidor." }));
+  if (!r.ok) throw new Error(dados.erro || "Erro no servidor.");
+  return dados;
+}
+
+// ---------------- telas ----------------
+function mostrarTela(nome) {
+  if (nome !== "inicio" && !jogo.apelido) nome = "inicio";
+  document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === "tela-" + nome));
+  if (nome !== "fase") { som.pararFala(); pararExecucao(); }
+  if (nome === "fases") renderFases();
+  if (nome === "garagem") renderGaragem();
+  window.scrollTo({ top: 0 });
+}
+
+document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => mostrarTela(b.dataset.ir)));
+
+function atualizarPasses() {
+  $("#contador-passes").textContent = jogo.passes;
+}
+
+function guardar() {
+  salvar(jogo);
+  atualizarPasses();
+}
+
+$("#botao-som").addEventListener("click", () => {
+  jogo.som = !jogo.som;
+  som.setSom(jogo.som);
+  $("#botao-som").textContent = jogo.som ? "🔊" : "🔇";
+  guardar();
+});
+$("#botao-som").textContent = jogo.som ? "🔊" : "🔇";
+
+// ---------------- janelas ----------------
+function abrirJanela(html, ligar) {
+  $("#janela-conteudo").innerHTML = html;
+  $("#janela").hidden = false;
+  ligar?.($("#janela-conteudo"));
+  $("#janela-conteudo").querySelector("button")?.focus();
+}
+function fecharJanela() { $("#janela").hidden = true; }
+
+// ---------------- início ----------------
+$("#campo-apelido").value = jogo.apelido;
+$("#botao-comecar").addEventListener("click", () => {
+  const apelido = $("#campo-apelido").value.trim().slice(0, 16) || "Motorista";
+  jogo.apelido = apelido;
+  guardar();
+  som.buzina(jogo.equipado.buzina);
+  mostrarTela("fases");
+});
+$("#campo-apelido").addEventListener("keydown", e => { if (e.key === "Enter") $("#botao-comecar").click(); });
+
+// ---------------- lista de fases ----------------
+function faseLiberada(i) {
+  return i === 0 || (jogo.estrelas[catalogo.fases[i - 1].id] || 0) > 0;
+}
+
+function textoEstrelas(n, total = 3) {
+  return "⭐".repeat(n) + "☆".repeat(total - n);
+}
+
+function renderFases() {
+  $("#nome-motorista").textContent = jogo.apelido || "motorista";
+  const caixa = $("#lista-niveis");
+  caixa.innerHTML = "";
+  for (const nivel of catalogo.niveis) {
+    const fases = catalogo.fases.map((f, i) => ({ ...f, i })).filter(f => f.nivel === nivel.nivel);
+    const liberado = faseLiberada(fases[0].i);
+    const soma = fases.reduce((t, f) => t + (jogo.estrelas[f.id] || 0), 0);
+    const sec = document.createElement("section");
+    sec.className = "nivel" + (liberado ? "" : " bloqueado");
+    sec.innerHTML = `
+      <div class="nivel-cabecalho">
+        <span class="nivel-icone" aria-hidden="true">${nivel.icone}</span>
+        <div><h3>Nível ${nivel.nivel}: ${nivel.nome}</h3><p>${nivel.regiao} · Conceito: ${nivel.conceito}</p></div>
+        <span class="selo">${liberado ? "" : "🔒 "}⭐ ${soma}/${fases.length * 3}</span>
+      </div>
+      <div class="grade-fases"></div>`;
+    const grade = sec.querySelector(".grade-fases");
+    for (const f of fases) {
+      const b = document.createElement("button");
+      b.className = "botao-fase";
+      const ok = faseLiberada(f.i);
+      b.disabled = !ok;
+      const e = jogo.estrelas[f.id] || 0;
+      b.innerHTML = `<b>${ok ? f.id : "🔒"}</b><span>${f.nome}</span><span class="estrelas" aria-label="${e} estrelas">${textoEstrelas(e)}</span>`;
+      b.addEventListener("click", () => abrirFase(f.id));
+      grade.appendChild(b);
+    }
+    caixa.appendChild(sec);
+  }
+}
+
+// ---------------- fase ----------------
+const mapa = new Mapa($("#mapa"));
+const editor = new Editor({
+  paleta: $("#paleta"),
+  programa: $("#programa"),
+  contador: $("#contador-blocos"),
+  aoMudar: () => {
+    resultado = null;
+    finalizado = false;
+    indicePasso = 0;
+    mapa.reiniciar();
+    editor.destacar(null);
+    atualizarInfo();
+  },
+  aoAvisar: texto => falaGraca(texto, "alerta"),
+});
+
+function aparenciaOnibus() {
+  const cor = loja.find(i => i.id === jogo.equipado.onibus)?.cor || "#f5c400";
+  const adesivo = loja.find(i => i.id === jogo.equipado.adesivo)?.icone || null;
+  return { cor, adesivo };
+}
+
+function falaGraca(texto, tipo = "", narrar = true) {
+  const el = $("#fala-graca");
+  el.textContent = texto;
+  const missao = $(".missao");
+  missao.classList.remove("alerta", "festa");
+  void missao.offsetWidth;
+  if (tipo) missao.classList.add(tipo);
+  if (narrar) som.falar(texto);
+}
+
+function atualizarInfo(passo) {
+  const turno = passo ? passo.turno + 1 : 0;
+  $("#info-turno").textContent = `⏱️ Turno ${turno}`;
+  const estados = passo ? passo.passageiros : fase.passageiros.map(p => (p.origem ? "esperando" : "a_bordo"));
+  const entregues = estados.filter(s => s === "entregue").length;
+  $("#info-passageiros").textContent = `🧍 Entregues: ${entregues}/${estados.length}`;
+}
+
+async function abrirFase(id) {
+  try {
+    fase = await api("/fases/" + encodeURIComponent(id));
+  } catch (e) {
+    abrirJanela(`<div class="grande-emoji">🛠️</div><h2 id="janela-titulo">Ops!</h2><p>Não consegui carregar a fase. ${e.message}</p>
+      <div class="acoes"><button class="botao" id="j-ok">Voltar</button></div>`,
+      c => c.querySelector("#j-ok").addEventListener("click", fecharJanela));
+    return;
+  }
+  nivelDica = 0;
+  resultado = null;
+  finalizado = false;
+  $("#fase-numero").textContent = fase.id;
+  $("#fase-nome").textContent = fase.nome;
+  mostrarTela("fase");
+  editor.configurar(fase);
+  mapa.carregar(fase, aparenciaOnibus());
+  editor.travar(false);
+  atualizarControles();
+  atualizarInfo();
+
+  const nivel = catalogo.niveis.find(n => n.nivel === fase.nivel);
+  const primeiraDoNivel = catalogo.fases.find(f => f.nivel === fase.nivel).id === fase.id;
+  const chaveIntro = "intro-" + fase.nivel;
+  const falarMissao = () => falaGraca(`${fase.fala} Missão: ${fase.missao}`);
+  if (primeiraDoNivel && !jogo.vistos[chaveIntro]) {
+    jogo.vistos[chaveIntro] = true;
+    guardar();
+    falaGraca(fase.missao, "", false);
+    som.falar(nivel.fala_intro);
+    abrirJanela(`<div class="graca-rosto" style="margin:0 auto 8px" aria-hidden="true">👩🏾‍🔧</div>
+      <h2 id="janela-titulo">Nível ${nivel.nivel}: ${nivel.nome}</h2>
+      <p>${nivel.fala_intro}</p>
+      <div class="acoes"><button class="botao verde grande" id="j-ok">Vamos lá!</button></div>`,
+      c => c.querySelector("#j-ok").addEventListener("click", () => {
+        fecharJanela();
+        if (fase.id === "1.1" && !jogo.vistos.tutorial) iniciarTutorial();
+        else falarMissao();
+      }));
+  } else if (fase.id === "1.1" && !jogo.vistos.tutorial) {
+    iniciarTutorial();
+  } else {
+    falarMissao();
+  }
+}
+
+$("#botao-ouvir").addEventListener("click", () => som.falar($("#fala-graca").textContent));
+
+// ----- execução -----
+function atualizarControles() {
+  $("#botao-executar").disabled = executando;
+  $("#botao-passo").disabled = executando;
+  $("#botao-dica").disabled = executando;
+  $("#botao-limpar").disabled = executando;
+}
+
+async function obterResultado() {
+  if (!editor.programa.length) {
+    falaGraca("O programa está vazio! Toque nos blocos para montar o caminho do ônibus.", "alerta");
+    return false;
+  }
+  try {
+    resultado = await api("/executar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fase: fase.id, programa: editor.programa }),
+    });
+    indicePasso = 0;
+    finalizado = false;
+    mapa.reiniciar();
+    return true;
+  } catch (e) {
+    falaGraca(e.message, "alerta");
+    return false;
+  }
+}
+
+async function tocarPasso(p) {
+  editor.destacar(p.bloco);
+  const ok = await mapa.animarPasso(p, VELOCIDADES[velocidade]);
+  if (!ok) return false;
+  atualizarInfo(p);
+  if (p.acao === "batida") { som.freio(); setTimeout(() => som.buzina(jogo.equipado.buzina), 150); }
+  else if (p.subiram?.length || p.desceram?.length) {
+    som.embarque();
+    const partes = [];
+    if (p.subiram?.length) partes.push(`${p.subiram.join(", ")} subiu no ônibus!`);
+    if (p.desceram?.length) partes.push(`${p.desceram.join(", ")} chegou!`);
+    falaGraca(partes.join(" "), "", false);
+  } else if (p.evento === "furou_sinal") {
+    falaGraca("Eita! O ônibus furou o sinal vermelho! 🚦", "alerta", false);
+  } else if (p.evento === "parada_errada") {
+    falaGraca("Hmm, não tinha ninguém para subir ou descer aqui. 🤔", "alerta", false);
+  }
+  return true;
+}
+
+async function executar() {
+  if (executando) return;
+  executando = true;
+  atualizarControles();
+  editor.travar(true);
+  const ok = await obterResultado();
+  if (!ok) return pararExecucao();
+  for (const p of resultado.passos) {
+    if (!executando) return;
+    if (!(await tocarPasso(p))) return;
+  }
+  finalizar();
+}
+
+async function passoAPasso() {
+  if (executando) return;
+  if (!resultado || finalizado) {
+    if (!(await obterResultado())) return;
+    falaGraca("Modo passo a passo: aperte de novo para o ônibus fazer o próximo bloco.", "", false);
+  }
+  const p = resultado.passos[indicePasso];
+  if (!p) return finalizar();
+  executando = true;
+  atualizarControles();
+  editor.travar(true);
+  const ok = await tocarPasso(p);
+  executando = false;
+  atualizarControles();
+  editor.travar(false);
+  if (!ok) return;
+  indicePasso++;
+  if (indicePasso >= resultado.passos.length) finalizar();
+}
+
+function pararExecucao() {
+  executando = false;
+  editor.travar(false);
+  atualizarControles();
+}
+
+function finalizar() {
+  pararExecucao();
+  if (!resultado || finalizado) return;
+  finalizado = true;
+  if (!resultado.sucesso) {
+    if (resultado.bloco) editor.piscar(resultado.bloco);
+    falaGraca(`${resultado.mensagem} Ajuste o programa e tente de novo. Errar faz parte de programar!`, "alerta");
+    return;
+  }
+  editor.destacar(null);
+  mapa.comemorar();
+  som.sucesso();
+  const recompensa = premiar(resultado.estrelas);
+  mostrarResultado(recompensa);
+}
+
+function premiar(estrelas) {
+  const antes = jogo.estrelas[fase.id] || 0;
+  const passes = Math.max(0, estrelas - antes) * 10;
+  jogo.estrelas[fase.id] = Math.max(antes, estrelas);
+  jogo.passes += passes;
+  let nivelConcluido = null;
+  const doNivel = catalogo.fases.filter(f => f.nivel === fase.nivel);
+  if (doNivel.every(f => jogo.estrelas[f.id] > 0) && !jogo.niveisConcluidos.includes(fase.nivel)) {
+    nivelConcluido = catalogo.niveis.find(n => n.nivel === fase.nivel);
+    jogo.niveisConcluidos.push(fase.nivel);
+    jogo.passes += 50;
+    for (const item of nivelConcluido.itens_exclusivos) {
+      if (!jogo.itens.includes(item)) jogo.itens.push(item);
+    }
+  }
+  guardar();
+  return { passes, nivelConcluido, melhorou: estrelas > antes };
+}
+
+function proximaFase() {
+  const i = catalogo.fases.findIndex(f => f.id === fase.id);
+  return catalogo.fases[i + 1] || null;
+}
+
+function mostrarResultado({ passes, nivelConcluido }) {
+  const e = resultado.estrelas;
+  const prox = proximaFase();
+  const estrelasHtml = [1, 2, 3].map(i => `<span class="${i <= e ? "" : "apagada"}">⭐</span>`).join("");
+  falaGraca(resultado.mensagem, "festa");
+  abrirJanela(`
+    <h2 id="janela-titulo">Missão cumprida!</h2>
+    <div class="estrelas-grandes" aria-label="${e} de 3 estrelas">${estrelasHtml}</div>
+    <p>${resultado.mensagem}</p>
+    <p class="ganho">${passes ? `+${passes} passes 🎫` : "Sem passes novos desta vez (você já tinha essas estrelas)."}</p>
+    <div class="acoes">
+      ${e < 3 ? `<button class="botao amarelo" data-acao="repetir">↺ Buscar 3 estrelas</button>` : ""}
+      ${prox && !nivelConcluido ? `<button class="botao verde grande" data-acao="proxima">Próxima fase ▶</button>` : ""}
+      ${nivelConcluido ? `<button class="botao verde grande" data-acao="nivel">Ver prêmio 🏆</button>` : ""}
+      <button class="botao" data-acao="fases">🗺️ Fases</button>
+    </div>`, c => {
+    c.querySelectorAll("[data-acao]").forEach(b => b.addEventListener("click", () => {
+      fecharJanela();
+      const acao = b.dataset.acao;
+      if (acao === "proxima") abrirFase(prox.id);
+      else if (acao === "fases") mostrarTela("fases");
+      else if (acao === "nivel") mostrarNivelConcluido(nivelConcluido, prox);
+      else { mapa.reiniciar(); resultado = null; atualizarInfo(); }
+    }));
+  });
+}
+
+function mostrarNivelConcluido(nivel, prox) {
+  const itens = nivel.itens_exclusivos.map(id => loja.find(i => i.id === id)).filter(Boolean);
+  som.sucesso();
+  som.falar(`Parabéns! Você concluiu o nível ${nivel.nome}! ${nivel.curiosidade}`);
+  abrirJanela(`
+    <div class="grande-emoji">🏆</div>
+    <h2 id="janela-titulo">Nível ${nivel.nome} concluído!</h2>
+    <p class="ganho">+50 passes 🎫</p>
+    <p><b>Itens exclusivos liberados na Garagem:</b><br>${itens.map(i => `${i.icone} ${i.nome}`).join("<br>")}</p>
+    <div class="graca-fala grande"><div class="graca-rosto" aria-hidden="true">💡</div><p>${nivel.curiosidade}</p></div>
+    <div class="acoes">
+      <button class="botao" data-acao="garagem">🏠 Garagem</button>
+      ${prox ? `<button class="botao verde grande" data-acao="proxima">Próximo nível ▶</button>` : ""}
+      <button class="botao" data-acao="fases">🗺️ Fases</button>
+    </div>`, c => {
+    c.querySelectorAll("[data-acao]").forEach(b => b.addEventListener("click", () => {
+      fecharJanela();
+      if (b.dataset.acao === "proxima") abrirFase(prox.id);
+      else mostrarTela(b.dataset.acao);
+    }));
+  });
+}
+
+$("#botao-executar").addEventListener("click", executar);
+$("#botao-passo").addEventListener("click", passoAPasso);
+$("#botao-reiniciar").addEventListener("click", () => {
+  pararExecucao();
+  resultado = null;
+  finalizado = false;
+  mapa.reiniciar();
+  editor.destacar(null);
+  atualizarInfo();
+});
+$("#botao-limpar").addEventListener("click", () => editor.limpar());
+document.querySelectorAll("[data-vel]").forEach(b => b.addEventListener("click", () => {
+  velocidade = b.dataset.vel;
+  document.querySelectorAll("[data-vel]").forEach(x => x.classList.toggle("ativo", x === b));
+}));
+
+$("#botao-dica").addEventListener("click", async () => {
+  nivelDica = Math.min(nivelDica + 1, 3);
+  try {
+    const d = await api(`/dica/${encodeURIComponent(fase.id)}?n=${nivelDica}`);
+    falaGraca("💡 " + d.texto);
+    if (d.bloco) editor.destacarPaleta(d.bloco);
+  } catch (e) {
+    falaGraca(e.message, "alerta");
+  }
+});
+
+// ----- tutorial da primeira fase -----
+const PASSOS_TUTORIAL = [
+  { alvo: ".painel-mapa", texto: "Este é o mapa da cidade. O ônibus amarelo é o Ludovico, e o ponto tracejado é onde o passageiro quer descer." },
+  { alvo: ".painel-blocos", texto: "Aqui ficam os blocos de comando. Toque em um bloco (ou arraste) para colocar no programa." },
+  { alvo: ".painel-programa", texto: "Esta é a área do programa. O ônibus faz os blocos na ordem, da esquerda para a direita." },
+  { alvo: ".controles", texto: "Quando terminar, aperte Executar! Se quiser ver bloco por bloco, use o Passo a passo. E se travar, peça uma Dica." },
+];
+let passoTutorial = 0;
+
+function iniciarTutorial() {
+  passoTutorial = 0;
+  $("#tutorial").hidden = false;
+  mostrarPassoTutorial();
+}
+
+function mostrarPassoTutorial() {
+  document.querySelectorAll(".destaque-tutorial").forEach(el => el.classList.remove("destaque-tutorial"));
+  const p = PASSOS_TUTORIAL[passoTutorial];
+  if (!p) {
+    $("#tutorial").hidden = true;
+    jogo.vistos.tutorial = true;
+    guardar();
+    falaGraca(`${fase.fala} Missão: ${fase.missao}`);
+    return;
+  }
+  const alvo = $(p.alvo);
+  alvo.classList.add("destaque-tutorial");
+  alvo.scrollIntoView({ block: "center", behavior: "smooth" });
+  $("#tutorial-texto").textContent = p.texto;
+  $("#tutorial-proximo").textContent = passoTutorial === PASSOS_TUTORIAL.length - 1 ? "Vamos dirigir!" : "Entendi!";
+  som.falar(p.texto);
+}
+
+$("#tutorial-proximo").addEventListener("click", () => { passoTutorial++; mostrarPassoTutorial(); });
+
+// ---------------- garagem ----------------
+const SLOT = { camisa: "camisa", acessorio: "acessorio", cracha: "cracha", onibus: "onibus", adesivo: "adesivo", buzina: "buzina" };
+const OPCIONAIS = new Set(["acessorio", "cracha", "adesivo"]);
+const ORDEM_CATEGORIAS = ["camisa", "acessorio", "cracha", "onibus", "adesivo", "buzina"];
+
+function renderPreview() {
+  $("#preview-avatar").innerHTML = avatarSvg(jogo.visual, jogo.equipado, loja);
+  const cv = $("#preview-onibus");
+  const c = cv.getContext("2d");
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.fillStyle = "#6f7682";
+  c.fillRect(0, 50, cv.width, 80);
+  c.strokeStyle = "#ffd84d"; c.lineWidth = 4; c.setLineDash([18, 14]);
+  c.beginPath(); c.moveTo(0, 90); c.lineTo(cv.width, 90); c.stroke(); c.setLineDash([]);
+  const { cor, adesivo } = aparenciaOnibus();
+  desenharOnibus(c, cv.width / 2, 90, 170, Math.PI / 2, cor, adesivo);
+}
+
+function opcoes(el, lista, atual, aoEscolher) {
+  el.innerHTML = "";
+  for (const o of lista) {
+    const b = document.createElement("button");
+    b.className = "opcao" + (o.texto ? " texto" : "") + (o.valor === atual ? " escolhida" : "");
+    if (o.cor) b.style.background = o.cor;
+    if (o.texto) b.textContent = o.texto;
+    b.setAttribute("aria-label", o.rotulo || o.texto);
+    b.addEventListener("click", () => { aoEscolher(o.valor); som.clique(); guardar(); renderGaragem(); });
+    el.appendChild(b);
+  }
+}
+
+function renderGaragem() {
+  renderPreview();
+  opcoes($("#opcoes-pele"), PELES.map((cor, i) => ({ cor, valor: i, rotulo: `Tom de pele ${i + 1}` })),
+    jogo.visual.pele, v => (jogo.visual.pele = v));
+  opcoes($("#opcoes-cabelo"), CABELOS.map(c => ({ texto: c.nome, valor: c.id })),
+    jogo.visual.cabelo, v => (jogo.visual.cabelo = v));
+  opcoes($("#opcoes-cor-cabelo"), CORES_CABELO.map((cor, i) => ({ cor, valor: cor, rotulo: `Cor de cabelo ${i + 1}` })),
+    jogo.visual.corCabelo, v => (jogo.visual.corCabelo = v));
+  opcoes($("#opcoes-cadeira"), [{ texto: "Não", valor: false }, { texto: "Sim ♿", valor: true }],
+    jogo.visual.cadeira, v => (jogo.visual.cadeira = v));
+
+  const caixa = $("#loja");
+  caixa.innerHTML = "";
+  const itens = [...loja].sort((a, b) => ORDEM_CATEGORIAS.indexOf(a.categoria) - ORDEM_CATEGORIAS.indexOf(b.categoria));
+  for (const item of itens) {
+    const tem = jogo.itens.includes(item.id) || (item.preco === 0 && !item.exclusivo_nivel);
+    const equipado = jogo.equipado[SLOT[item.categoria]] === item.id;
+    const b = document.createElement("button");
+    b.className = "item-loja";
+    let rodape;
+    if (equipado) { b.classList.add("equipado"); rodape = OPCIONAIS.has(item.categoria) ? "Em uso (tirar)" : "Em uso"; }
+    else if (tem) rodape = "Usar";
+    else if (item.exclusivo_nivel) { b.classList.add("bloqueado"); rodape = `🔒 Conclua o nível ${item.exclusivo_nivel}`; }
+    else { rodape = `🎫 ${item.preco}`; if (jogo.passes < item.preco) b.classList.add("caro"); }
+    b.innerHTML = `<span class="icone" aria-hidden="true">${item.icone}</span><b>${item.nome}</b><span class="preco">${rodape}</span>`;
+    b.addEventListener("click", () => clicarItem(item, tem, equipado));
+    caixa.appendChild(b);
+  }
+}
+
+function equipar(item) {
+  const slot = SLOT[item.categoria];
+  if (jogo.equipado[slot] === item.id && OPCIONAIS.has(item.categoria)) jogo.equipado[slot] = null;
+  else jogo.equipado[slot] = item.id;
+  if (item.categoria === "buzina") som.buzina(item.id);
+  else som.clique();
+  guardar();
+  renderGaragem();
+}
+
+function clicarItem(item, tem, equipado) {
+  if (tem) return equipar(item);
+  if (item.exclusivo_nivel) {
+    return abrirJanela(`<div class="grande-emoji">${item.icone}</div><h2 id="janela-titulo">${item.nome}</h2>
+      <p>Este item é exclusivo! Conclua todas as fases do nível ${item.exclusivo_nivel} para ganhar.</p>
+      <div class="acoes"><button class="botao" id="j-ok">Entendi</button></div>`,
+      c => c.querySelector("#j-ok").addEventListener("click", fecharJanela));
+  }
+  if (jogo.passes < item.preco) {
+    const faltam = item.preco - jogo.passes;
+    return abrirJanela(`<div class="grande-emoji">${item.icone}</div><h2 id="janela-titulo">${item.nome}</h2>
+      <p>Faltam <b>${faltam} passes</b>. Ganhe estrelas nas fases para juntar mais passes!</p>
+      <div class="acoes"><button class="botao" id="j-ok">Vou juntar!</button></div>`,
+      c => c.querySelector("#j-ok").addEventListener("click", fecharJanela));
+  }
+  abrirJanela(`<div class="grande-emoji">${item.icone}</div><h2 id="janela-titulo">${item.nome}</h2>
+    <p>Trocar <b>${item.preco} passes</b> por este item? Você tem ${jogo.passes} passes.</p>
+    <div class="acoes"><button class="botao" id="j-nao">Agora não</button><button class="botao verde" id="j-sim">Trocar 🎫</button></div>`,
+    c => {
+      c.querySelector("#j-nao").addEventListener("click", fecharJanela);
+      c.querySelector("#j-sim").addEventListener("click", () => {
+        jogo.passes -= item.preco;
+        jogo.itens.push(item.id);
+        fecharJanela();
+        equipar(item);
+      });
+    });
+}
+
+$("#botao-testar-buzina").addEventListener("click", () => som.buzina(jogo.equipado.buzina));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#janela").hidden) fecharJanela(); });
+
+// ---------------- partida ----------------
+async function iniciar() {
+  atualizarPasses();
+  try {
+    [catalogo, loja] = await Promise.all([api("/fases"), api("/loja")]);
+  } catch (e) {
+    abrirJanela(`<div class="grande-emoji">🛠️</div><h2 id="janela-titulo">Garagem fechada</h2>
+      <p>Não consegui falar com o servidor do jogo. Verifique a internet e tente de novo.</p>
+      <div class="acoes"><button class="botao verde" id="j-ok">Tentar de novo</button></div>`,
+      c => c.querySelector("#j-ok").addEventListener("click", () => location.reload()));
+    return;
+  }
+  mostrarTela(jogo.apelido ? "fases" : "inicio");
+}
+
+iniciar();

@@ -1,0 +1,65 @@
+{
+  "id": "2.4",
+  "nivel": 2,
+  "nome": "A Avenida Comprida",
+  "missao": "Atravesse a avenida de 6 quarteirões usando no máximo 3 blocos.",
+  "fala": "A maior avenida da ilha! Quem consegue atravessar usando só 3 blocos?",
+  "mapa": [
+    "#######",
+    ".......",
+    "#######"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Helena",
+      "tipo": "estudante",
+      "icone": "👩🏻‍🎓",
+      "origem": null,
+      "destino": [
+        6,
+        1
+      ],
+      "destino_nome": "Universidade",
+      "destino_icone": "🎓"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 3,
+  "dicas": [
+    "Seis vezes seguir... será que dá para pedir isso de uma vez só?",
+    "Use repetir(6) com seguir dentro."
+  ],
+  "solucao": [
+    {
+      "id": "s80",
+      "tipo": "repetir",
+      "n": 6,
+      "corpo": [
+        {
+          "id": "s79",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s81",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

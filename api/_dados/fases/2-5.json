@@ -1,0 +1,83 @@
+{
+  "id": "2.5",
+  "nivel": 2,
+  "nome": "Passageiro no meio do caminho",
+  "missao": "Busque o Rafa no meio da avenida e leve ele até o Shopping.",
+  "fala": "O Rafa está no meio da avenida. Repare que o caminho antes e depois dele tem o mesmo tamanho!",
+  "mapa": [
+    "#########",
+    ".........",
+    "#########"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Rafa",
+      "tipo": "estudante",
+      "icone": "🧑🏽",
+      "origem": [
+        4,
+        1
+      ],
+      "destino": [
+        8,
+        1
+      ],
+      "destino_nome": "Shopping",
+      "destino_icone": "🛍️"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 6,
+  "dicas": [
+    "São 4 quarteirões até o Rafa e mais 4 até o shopping.",
+    "Desafio extra: dá para colocar um repetir dentro de outro!"
+  ],
+  "solucao": [
+    {
+      "id": "s83",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s82",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s84",
+      "tipo": "parar_no_ponto"
+    },
+    {
+      "id": "s86",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s85",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s87",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

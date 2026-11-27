@@ -1,0 +1,89 @@
+{
+  "id": "1.7",
+  "nivel": 1,
+  "nome": "Meia-volta",
+  "missao": "O Lucas está atrás do ônibus! Busque ele e leve até a Escola.",
+  "fala": "Ih, o Lucas ficou para trás! Para voltar, o ônibus precisa dar meia-volta.",
+  "mapa": [
+    "#####",
+    ".....",
+    ".####",
+    ".####",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      2,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Lucas",
+      "tipo": "estudante",
+      "icone": "👦🏼",
+      "origem": [
+        0,
+        1
+      ],
+      "destino": [
+        0,
+        3
+      ],
+      "destino_nome": "Escola",
+      "destino_icone": "🏫"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 9,
+  "dicas": [
+    "Virar duas vezes para o mesmo lado faz o ônibus dar meia-volta.",
+    "Depois de buscar o Lucas, o ônibus precisa virar de novo para descer."
+  ],
+  "solucao": [
+    {
+      "id": "s42",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s43",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s44",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s45",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s46",
+      "tipo": "parar_no_ponto"
+    },
+    {
+      "id": "s47",
+      "tipo": "virar_esquerda"
+    },
+    {
+      "id": "s48",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s49",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s50",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

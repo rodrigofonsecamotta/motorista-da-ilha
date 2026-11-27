@@ -1,0 +1,104 @@
+{
+  "id": "1.8",
+  "nivel": 1,
+  "nome": "A volta no bairro",
+  "missao": "Busque a Bia e leve ela até o Posto de saúde.",
+  "fala": "Último desafio do bairro! É um caminho comprido. Quem sabe no próximo nível a gente aprende um truque para escrever menos...",
+  "mapa": [
+    ".....",
+    ".###.",
+    ".###.",
+    ".###."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      3
+    ],
+    "dir": "N"
+  },
+  "passageiros": [
+    {
+      "nome": "Bia",
+      "tipo": "cadeirante",
+      "icone": "👩🏽‍🦽",
+      "origem": [
+        0,
+        0
+      ],
+      "destino": [
+        4,
+        2
+      ],
+      "destino_nome": "Posto de saúde",
+      "destino_icone": "🏥"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 13,
+  "dicas": [
+    "Divida o caminho em pedaços: subir, buscar a Bia, ir para a direita, descer.",
+    "A Bia está no canto de cima, à esquerda."
+  ],
+  "solucao": [
+    {
+      "id": "s51",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s52",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s53",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s54",
+      "tipo": "parar_no_ponto"
+    },
+    {
+      "id": "s55",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s56",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s57",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s58",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s59",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s60",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s61",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s62",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s63",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

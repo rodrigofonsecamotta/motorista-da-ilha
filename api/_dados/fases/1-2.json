@@ -1,0 +1,74 @@
+{
+  "id": "1.2",
+  "nivel": 1,
+  "nome": "A primeira curva",
+  "missao": "Leve a Júlia até a Praça. Ela fica depois da curva.",
+  "fala": "Agora tem uma curva! Lembre: virar não anda, só gira o ônibus.",
+  "mapa": [
+    "#####",
+    "...##",
+    "##.##",
+    "##.##",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Júlia",
+      "tipo": "estudante",
+      "icone": "👧🏽",
+      "origem": null,
+      "destino": [
+        2,
+        3
+      ],
+      "destino_nome": "Praça",
+      "destino_icone": "🌳"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 6,
+  "dicas": [
+    "Ande até a esquina antes de virar.",
+    "Para descer na tela, o ônibus precisa virar para a direita."
+  ],
+  "solucao": [
+    {
+      "id": "s5",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s6",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s7",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s8",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s9",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s10",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

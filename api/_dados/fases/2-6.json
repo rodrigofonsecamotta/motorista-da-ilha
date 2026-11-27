@@ -1,0 +1,83 @@
+{
+  "id": "2.6",
+  "nivel": 2,
+  "nome": "A escadaria",
+  "missao": "Leve a Sofia até o Museu pela rua em escadinha. Limite: 9 blocos.",
+  "fala": "Lembra do zigue-zague? Agora a escada é maior. Procure o pedaço que se repete!",
+  "mapa": [
+    "..####",
+    "#..###",
+    "##..##",
+    "###..#",
+    "####.."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      0
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Sofia",
+      "tipo": "estudante",
+      "icone": "👧🏿",
+      "origem": null,
+      "destino": [
+        5,
+        4
+      ],
+      "destino_nome": "Museu",
+      "destino_icone": "🏛️"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 7,
+  "max_blocos": 9,
+  "dicas": [
+    "Um degrau é: seguir, virar à direita, seguir, virar à esquerda.",
+    "O repetir pode ter vários blocos dentro dele."
+  ],
+  "solucao": [
+    {
+      "id": "s92",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s88",
+          "tipo": "seguir"
+        },
+        {
+          "id": "s89",
+          "tipo": "virar_direita"
+        },
+        {
+          "id": "s90",
+          "tipo": "seguir"
+        },
+        {
+          "id": "s91",
+          "tipo": "virar_esquerda"
+        }
+      ]
+    },
+    {
+      "id": "s93",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s94",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": []
+}

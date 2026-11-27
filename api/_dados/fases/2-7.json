@@ -1,0 +1,95 @@
+{
+  "id": "2.7",
+  "nivel": 2,
+  "nome": "Sinal demorado",
+  "missao": "Leve o Theo até a Praia. O sinal demora para abrir! Limite: 9 blocos.",
+  "fala": "Esse semáforo é dos lentos: ele só fica verde no turno 5. Conte os turnos com cuidado!",
+  "mapa": [
+    "########",
+    "........",
+    "########"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      1
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Theo",
+      "tipo": "turista",
+      "icone": "🧒🏻",
+      "origem": null,
+      "destino": [
+        7,
+        1
+      ],
+      "destino_nome": "Praia",
+      "destino_icone": "🏖️"
+    }
+  ],
+  "semaforos": [
+    {
+      "pos": [
+        3,
+        1
+      ],
+      "vermelho_ate": 5
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 7,
+  "max_blocos": 9,
+  "dicas": [
+    "Cada bloco é um turno: seguir, virar, parar e esperar.",
+    "Ande 2, espere 3 e depois siga até o fim."
+  ],
+  "solucao": [
+    {
+      "id": "s96",
+      "tipo": "repetir",
+      "n": 2,
+      "corpo": [
+        {
+          "id": "s95",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s98",
+      "tipo": "repetir",
+      "n": 3,
+      "corpo": [
+        {
+          "id": "s97",
+          "tipo": "esperar"
+        }
+      ]
+    },
+    {
+      "id": "s100",
+      "tipo": "repetir",
+      "n": 5,
+      "corpo": [
+        {
+          "id": "s99",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s101",
+      "tipo": "parar_no_ponto"
+    }
+  ]
+}

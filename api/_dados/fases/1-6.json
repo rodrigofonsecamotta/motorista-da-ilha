@@ -1,0 +1,89 @@
+{
+  "id": "1.6",
+  "nivel": 1,
+  "nome": "Zigue-zague",
+  "missao": "Leve o Caio até a Biblioteca pela rua em escadinha.",
+  "fala": "Que rua engraçada, parece uma escada! Vá com calma, um degrau de cada vez.",
+  "mapa": [
+    "..###",
+    "#..##",
+    "##..#",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      0
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Caio",
+      "tipo": "estudante",
+      "icone": "🧒🏾",
+      "origem": null,
+      "destino": [
+        3,
+        2
+      ],
+      "destino_nome": "Biblioteca",
+      "destino_icone": "📚"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 10,
+  "dicas": [
+    "Repare que o caminho é: anda, vira, anda, vira...",
+    "Use o botão Passo a passo para ver onde o ônibus se perde."
+  ],
+  "solucao": [
+    {
+      "id": "s32",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s33",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s34",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s35",
+      "tipo": "virar_esquerda"
+    },
+    {
+      "id": "s36",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s37",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s38",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s39",
+      "tipo": "virar_esquerda"
+    },
+    {
+      "id": "s40",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s41",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

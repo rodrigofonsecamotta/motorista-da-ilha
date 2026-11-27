@@ -1,0 +1,26 @@
+[
+  {"id": "camisa_azul", "nome": "Camisa azul", "categoria": "camisa", "preco": 0, "icone": "👕", "cor": "#2f6fdb"},
+  {"id": "camisa_vermelha", "nome": "Camisa vermelha", "categoria": "camisa", "preco": 20, "icone": "👕", "cor": "#d93a3a"},
+  {"id": "camisa_time", "nome": "Camisa de time", "categoria": "camisa", "preco": 40, "icone": "⚽", "cor": "#1f9d55", "listras": "#ffffff"},
+  {"id": "roupa_junina", "nome": "Roupa de festa junina", "categoria": "camisa", "preco": 60, "icone": "🌽", "cor": "#e8a33d", "xadrez": "#b5442a"},
+  {"id": "uniforme_oficial", "nome": "Uniforme oficial", "categoria": "camisa", "preco": 0, "icone": "🧥", "cor": "#24365c", "exclusivo_nivel": 2},
+
+  {"id": "oculos", "nome": "Óculos", "categoria": "acessorio", "preco": 20, "icone": "👓"},
+  {"id": "bone_azul", "nome": "Boné azul", "categoria": "acessorio", "preco": 30, "icone": "🧢"},
+  {"id": "fones", "nome": "Fones de ouvido", "categoria": "acessorio", "preco": 40, "icone": "🎧"},
+  {"id": "chapeu_palha", "nome": "Chapéu de palha", "categoria": "acessorio", "preco": 50, "icone": "👒"},
+
+  {"id": "cracha_aprendiz", "nome": "Crachá Motorista Aprendiz", "categoria": "cracha", "preco": 0, "icone": "🪪", "exclusivo_nivel": 1},
+
+  {"id": "onibus_amarelo", "nome": "Ônibus amarelo", "categoria": "onibus", "preco": 0, "icone": "🟨", "cor": "#f5c400"},
+  {"id": "onibus_verde", "nome": "Ônibus verde", "categoria": "onibus", "preco": 30, "icone": "🟩", "cor": "#2fa84f"},
+  {"id": "onibus_azul", "nome": "Ônibus azul", "categoria": "onibus", "preco": 30, "icone": "🟦", "cor": "#2f7fe0"},
+  {"id": "onibus_rosa", "nome": "Ônibus rosa", "categoria": "onibus", "preco": 40, "icone": "🩷", "cor": "#ec6fae"},
+
+  {"id": "adesivo_estrela", "nome": "Adesivo de estrela", "categoria": "adesivo", "preco": 25, "icone": "⭐"},
+  {"id": "adesivo_coracao", "nome": "Adesivo de coração", "categoria": "adesivo", "preco": 25, "icone": "❤️"},
+
+  {"id": "buzina_normal", "nome": "Buzina normal", "categoria": "buzina", "preco": 0, "icone": "📯"},
+  {"id": "buzina_fonfon", "nome": "Buzina fom-fom", "categoria": "buzina", "preco": 30, "icone": "🎺"},
+  {"id": "buzina_musical", "nome": "Buzina musical", "categoria": "buzina", "preco": 0, "icone": "🎵", "exclusivo_nivel": 2}
+]

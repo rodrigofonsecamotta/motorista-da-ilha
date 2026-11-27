@@ -1,0 +1,111 @@
+{
+  "id": "2.8",
+  "nivel": 2,
+  "nome": "Seu Zé vai ao mercado",
+  "missao": "Busque o Seu Zé e leve ele até o Mercado sem furar o sinal. Limite: 12 blocos.",
+  "fala": "Grande final da avenida! Tem passageiro, curva e semáforo. O sinal abre no turno 8. Você consegue!",
+  "mapa": [
+    ".......",
+    ".######",
+    ".######",
+    ".######"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      3
+    ],
+    "dir": "N"
+  },
+  "passageiros": [
+    {
+      "nome": "Seu Zé",
+      "tipo": "idoso",
+      "icone": "👴🏻",
+      "origem": [
+        0,
+        0
+      ],
+      "destino": [
+        6,
+        0
+      ],
+      "destino_nome": "Mercado",
+      "destino_icone": "🛒"
+    }
+  ],
+  "semaforos": [
+    {
+      "pos": [
+        3,
+        0
+      ],
+      "vermelho_ate": 8
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 10,
+  "max_blocos": 12,
+  "dicas": [
+    "Primeiro suba e busque o Seu Zé. Depois conte em que turno você chega no sinal.",
+    "Use o Passo a passo e olhe o contador de turnos."
+  ],
+  "solucao": [
+    {
+      "id": "s103",
+      "tipo": "repetir",
+      "n": 3,
+      "corpo": [
+        {
+          "id": "s102",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s104",
+      "tipo": "parar_no_ponto"
+    },
+    {
+      "id": "s105",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s107",
+      "tipo": "repetir",
+      "n": 2,
+      "corpo": [
+        {
+          "id": "s106",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s108",
+      "tipo": "esperar"
+    },
+    {
+      "id": "s110",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s109",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s111",
+      "tipo": "parar_no_ponto"
+    }
+  ]
+}

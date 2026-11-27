@@ -1,0 +1,22 @@
+[
+  {
+    "nivel": 1,
+    "nome": "Aprendiz",
+    "regiao": "Garagem e bairro residencial",
+    "conceito": "Sequência",
+    "icone": "🏘️",
+    "fala_intro": "A cidade precisa de um novo motorista! Você vai dirigir o Ludovico, nosso ônibus. Mas atenção: ele faz exatamente o que você mandar, na ordem que você mandar!",
+    "curiosidade": "Você sabia? Um único ônibus cheio pode tirar mais de 40 carros da rua. Menos carros significa menos trânsito e um ar mais limpo para a cidade.",
+    "itens_exclusivos": ["cracha_aprendiz"]
+  },
+  {
+    "nivel": 2,
+    "nome": "Motorista",
+    "regiao": "Grande avenida",
+    "conceito": "Repetição",
+    "icone": "🛣️",
+    "fala_intro": "Parabéns, Motorista! Agora você vai rodar pela Grande Avenida. Aqui as ruas são longas e tem semáforos. Vou te ensinar dois blocos novos: repetir e esperar.",
+    "curiosidade": "Você sabia? O primeiro semáforo do mundo foi instalado em Londres em 1868. Ele funcionava a gás e era aceso à mão por um policial!",
+    "itens_exclusivos": ["uniforme_oficial", "buzina_musical"]
+  }
+]

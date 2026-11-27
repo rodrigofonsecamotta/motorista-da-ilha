@@ -1,0 +1,82 @@
+{
+  "id": "2.3",
+  "nivel": 2,
+  "nome": "Avenida com curva",
+  "missao": "Leve o Seu Jorge até a Loja de ferramentas. Limite: 8 blocos.",
+  "fala": "Nesta fase você tem um limite de blocos. O repetir vai te ajudar a economizar!",
+  "mapa": [
+    ".....",
+    "####.",
+    "####.",
+    "####.",
+    "####."
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      0
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Seu Jorge",
+      "tipo": "idoso",
+      "icone": "👴🏿",
+      "origem": null,
+      "destino": [
+        4,
+        4
+      ],
+      "destino_nome": "Loja de ferramentas",
+      "destino_icone": "🔧"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto",
+    "repetir",
+    "esperar"
+  ],
+  "blocos_ideais": 6,
+  "max_blocos": 8,
+  "dicas": [
+    "Você pode usar mais de um repetir no mesmo programa.",
+    "Um repetir para a avenida de cima, outro para a descida."
+  ],
+  "solucao": [
+    {
+      "id": "s74",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s73",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s75",
+      "tipo": "virar_direita"
+    },
+    {
+      "id": "s77",
+      "tipo": "repetir",
+      "n": 4,
+      "corpo": [
+        {
+          "id": "s76",
+          "tipo": "seguir"
+        }
+      ]
+    },
+    {
+      "id": "s78",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": []
+}

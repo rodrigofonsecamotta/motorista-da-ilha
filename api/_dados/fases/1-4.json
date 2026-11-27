@@ -1,0 +1,78 @@
+{
+  "id": "1.4",
+  "nivel": 1,
+  "nome": "Curva para a esquerda",
+  "missao": "Leve o Pedro até o Campo de futebol.",
+  "fala": "Desta vez a curva é para o outro lado. Qual será o bloco certo?",
+  "mapa": [
+    "###.#",
+    "###.#",
+    "###.#",
+    "....#",
+    "#####"
+  ],
+  "inicio": {
+    "pos": [
+      0,
+      3
+    ],
+    "dir": "L"
+  },
+  "passageiros": [
+    {
+      "nome": "Pedro",
+      "tipo": "estudante",
+      "icone": "👦🏿",
+      "origem": null,
+      "destino": [
+        3,
+        1
+      ],
+      "destino_nome": "Campo de futebol",
+      "destino_icone": "⚽"
+    }
+  ],
+  "blocos_liberados": [
+    "seguir",
+    "virar_esquerda",
+    "virar_direita",
+    "parar_no_ponto"
+  ],
+  "blocos_ideais": 7,
+  "dicas": [
+    "Para subir na tela, o ônibus precisa virar para a esquerda.",
+    "São 3 quarteirões até a esquina."
+  ],
+  "solucao": [
+    {
+      "id": "s17",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s18",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s19",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s20",
+      "tipo": "virar_esquerda"
+    },
+    {
+      "id": "s21",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s22",
+      "tipo": "seguir"
+    },
+    {
+      "id": "s23",
+      "tipo": "parar_no_ponto"
+    }
+  ],
+  "semaforos": [],
+  "max_blocos": null
+}

@@ -1,0 +1,103 @@
+"""Testes do interpretador e das fases. Rode com: python -m unittest discover tests"""
+import os
+import sys
+import unittest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "api"))
+
+from _dados import carregar_fases  # noqa: E402
+from _motor import ProgramaInvalido, contar_blocos, executar  # noqa: E402
+
+FASES = carregar_fases()
+
+
+def b(tipo, i="x"):
+    return {"id": i, "tipo": tipo}
+
+
+class TestFases(unittest.TestCase):
+    def test_sao_16_fases(self):
+        self.assertEqual(len(FASES), 16)
+
+    def test_solucao_de_cada_fase_ganha_3_estrelas(self):
+        for fid, fase in FASES.items():
+            with self.subTest(fase=fid):
+                r = executar(fase, fase["solucao"])
+                self.assertTrue(r["sucesso"], r.get("mensagem"))
+                self.assertEqual(r["estrelas"], 3, r["mensagem"])
+                self.assertLessEqual(contar_blocos(fase["solucao"]), fase["blocos_ideais"])
+
+    def test_elementos_estao_na_rua(self):
+        for fid, fase in FASES.items():
+            mapa = fase["mapa"]
+            pontos = [fase["inicio"]["pos"]]
+            for p in fase["passageiros"]:
+                pontos.append(p["destino"])
+                if p["origem"]:
+                    pontos.append(p["origem"])
+            pontos += [s["pos"] for s in fase["semaforos"]]
+            for x, y in pontos:
+                with self.subTest(fase=fid, pos=(x, y)):
+                    self.assertEqual(mapa[y][x], ".")
+
+
+class TestMotor(unittest.TestCase):
+    def setUp(self):
+        self.fase = FASES["1.3"]
+
+    def test_bater_fora_da_rua(self):
+        r = executar(self.fase, [b("virar_esquerda", "a"), b("seguir", "b")])
+        self.assertFalse(r["sucesso"])
+        self.assertEqual(r["motivo"], "fora_da_rua")
+        self.assertEqual(r["bloco"], "b")
+
+    def test_missao_incompleta(self):
+        r = executar(self.fase, [b("seguir"), b("seguir")])
+        self.assertEqual(r["motivo"], "incompleto")
+        self.assertIn("Ana", r["mensagem"])
+
+    def test_parada_errada_tira_estrela(self):
+        prog = [b("parar_no_ponto")] + self.fase["solucao"]
+        r = executar(self.fase, prog)
+        self.assertTrue(r["sucesso"])
+        self.assertEqual(r["estrelas"], 1)
+
+    def test_furar_sinal(self):
+        fase = FASES["2.2"]
+        prog = [{"id": "r", "tipo": "repetir", "n": 4, "corpo": [b("seguir")]}, b("parar_no_ponto")]
+        r = executar(fase, prog)
+        self.assertTrue(r["sucesso"])
+        self.assertEqual(r["estrelas"], 1)
+        self.assertEqual(r["infracoes"][0]["tipo"], "furou_sinal")
+
+    def test_solucao_longa_ganha_2_estrelas(self):
+        fase = FASES["2.4"]
+        prog = [b("seguir")] * 6 + [b("parar_no_ponto")]
+        r = executar(fase, prog)
+        self.assertEqual(r["estrelas"], 2)
+
+    def test_bloco_nao_liberado(self):
+        with self.assertRaises(ProgramaInvalido):
+            executar(self.fase, [b("esperar")])
+
+    def test_limite_de_blocos(self):
+        fase = FASES["2.3"]
+        with self.assertRaises(ProgramaInvalido):
+            executar(fase, [b("seguir")] * 9)
+
+    def test_repetir_invalido(self):
+        fase = FASES["2.1"]
+        with self.assertRaises(ProgramaInvalido):
+            executar(fase, [{"id": "r", "tipo": "repetir", "n": 999, "corpo": []}])
+
+    def test_limite_de_passos(self):
+        fase = FASES["2.1"]
+        giro = {"id": "g", "tipo": "repetir", "n": 20, "corpo": [b("virar_direita")]}
+        prog = [{"id": "r1", "tipo": "repetir", "n": 20, "corpo": [giro]}]
+        r = executar(fase, prog)
+        self.assertEqual(r["motivo"], "limite")
+
+
+if __name__ == "__main__":
+    unittest.main()
