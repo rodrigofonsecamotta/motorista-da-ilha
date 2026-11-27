@@ -871,12 +871,18 @@ export class Mapa3D {
   // ---------- tamanho e câmera ----------
   ajustar() {
     if (!this.fase) return;
-    const largura = this.canvas.parentElement.clientWidth || 400;
+    const caixa = this.canvas.parentElement;
+    const largura = caixa.clientWidth || 400;
+    // No computador o painel de blocos fica por cima do mapa, no canto direito:
+    // o canvas ocupa a caixa toda e a ilha é centralizada na parte livre.
+    const painel = caixa.querySelector(".painel-codigo");
+    const porCima = painel && getComputedStyle(painel).position === "absolute";
+    this.margem = porCima ? painel.offsetWidth + 20 : 0;
     const estreita = innerWidth <= 860;
     const altMax = estreita ? Math.max(220, Math.min(380, innerHeight * 0.42)) : 420;
     const proporcao = (this.linhas * 0.8 + 1.6) / (this.cols + 1.6);
     const w = Math.round(largura);
-    const h = Math.round(Math.max(200, Math.min(altMax, w * proporcao)));
+    const h = porCima ? Math.round(caixa.clientHeight) : Math.round(Math.max(200, Math.min(altMax, w * proporcao)));
     this.renderer.setSize(w, h, false);
     this.canvas.style.width = w + "px";
     this.canvas.style.height = h + "px";
@@ -899,13 +905,19 @@ export class Mapa3D {
     const elev = 58 * Math.PI / 180;
     const dir = new THREE.Vector3(0, Math.sin(elev), Math.cos(elev));
     const alvo = new THREE.Vector3(0, 0, 0.1);
+    const w = this.renderer.domElement.width / this.renderer.getPixelRatio();
+    const h = this.renderer.domElement.height / this.renderer.getPixelRatio();
+    const m = Math.min(this.margem || 0, w * 0.6);
+    if (m) this.camera.setViewOffset(w, h, m / 2, 0, w, h);   // centro da ilha no meio da parte livre
+    else this.camera.clearViewOffset();
+    const direitaMax = 1 - (2 * m) / w - 0.02;
     let d = 2;
     for (; d < 60; d += 0.25) {
       this.camera.position.copy(alvo).addScaledVector(dir, d);
       this.camera.lookAt(alvo);
       this.camera.updateMatrixWorld();
       this.camera.updateProjectionMatrix();
-      if (cantos.every(c => { const p = c.clone().project(this.camera); return Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.97; })) break;
+      if (cantos.every(c => { const p = c.clone().project(this.camera); return p.x > -0.98 && p.x < direitaMax && Math.abs(p.y) < 0.97; })) break;
     }
   }
 }

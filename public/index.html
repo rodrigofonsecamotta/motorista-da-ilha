@@ -73,26 +73,27 @@
         <div class="mapa-caixa">
           <canvas id="mapa" role="img" aria-label="Mapa da cidade com o ônibus"></canvas>
           <span id="info-bloco" class="info-bloco" aria-live="polite"></span>
-        </div>
-      </section>
 
-      <section class="painel painel-blocos" aria-label="Caixa de blocos">
-        <h3>Blocos</h3>
-        <p class="dica-uso">Toque para adicionar<span class="longo"> · segure e arraste para escolher o lugar</span></p>
-        <div id="paleta" class="paleta"></div>
-      </section>
-
-      <section class="painel painel-programa" aria-label="Programa">
-        <div class="programa-topo">
-          <h3>Programa</h3>
-          <span id="contador-blocos" class="contador-blocos"></span>
-          <button class="botao pequeno" id="botao-limpar">🗑️ Limpar</button>
+          <!-- painel no canto do mapa: blocos em cima, programa embaixo -->
+          <aside class="painel-codigo" aria-label="Blocos e programa">
+            <section class="painel-blocos" aria-label="Caixa de blocos">
+              <h3>Blocos <small class="dica-uso">toque ou arraste</small></h3>
+              <div id="paleta" class="paleta"></div>
+            </section>
+            <section class="painel-programa" aria-label="Programa">
+              <div class="programa-topo">
+                <h3>Programa</h3>
+                <span id="contador-blocos" class="contador-blocos"></span>
+                <button class="botao pequeno" id="botao-limpar">🗑️ <span class="txt-limpar">Limpar</span></button>
+              </div>
+              <div id="aviso-alvo" class="aviso-alvo" hidden>
+                <span></span>
+                <button class="botao pequeno">Sair ↩</button>
+              </div>
+              <div id="programa" class="lista lista-raiz" data-pai="raiz"></div>
+            </section>
+          </aside>
         </div>
-        <div id="aviso-alvo" class="aviso-alvo" hidden>
-          <span></span>
-          <button class="botao pequeno">Sair ↩</button>
-        </div>
-        <div id="programa" class="lista lista-raiz" data-pai="raiz"></div>
       </section>
     </div>
 
