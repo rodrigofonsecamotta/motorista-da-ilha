@@ -1,9 +1,9 @@
 // Motorista da Ilha — telas, execução do programa, estrelas, passes e garagem.
 import { carregar, salvar } from "./salvar.js";
 import * as som from "./som.js";
-import { Mapa } from "./mapa.js";
+import { Mapa } from "./mapa2d.js";
 import { Editor } from "./editor.js";
-import { avatarSvg, desenharOnibus, PELES, CABELOS, CORES_CABELO } from "./avatar.js";
+import { avatarSvg, desenharOnibus, onibusMascoteSvg, PELES, CABELOS, CORES_CABELO } from "./avatar.js";
 import { BLOCOS, CONDICOES, contarBlocos, descreverBloco } from "./blocos.js";
 
 const $ = s => document.querySelector(s);
@@ -99,45 +99,132 @@ function faseLiberada(i) {
   return i === 0 || (jogo.estrelas[catalogo.fases[i - 1].id] || 0) > 0;
 }
 
-function textoEstrelas(n, total = 3) {
-  return "⭐".repeat(n) + "☆".repeat(total - n);
-}
+
+// Lista de fases: cada nível é uma ilha com uma trilha ligando as fases.
+const DECORACAO_ILHA = { 1: ["🏠", "🌳", "🏡", "🌻", "🌳"], 2: ["🚦", "🌴", "🛣️", "🌴", "⛽"], 3: ["🏢", "🏙️", "🏬", "🌳", "🏛️"] };
+const colunasTrilha = () => (matchMedia("(max-width: 520px)").matches ? 3 : 4);
+const ALTURA_LINHA = 150;
 
 function renderFases() {
   $("#nome-motorista").textContent = jogo.apelido || "motorista";
   const caixa = $("#lista-niveis");
   caixa.innerHTML = "";
+  const cols = colunasTrilha();
+  let marcouProxima = false;
   for (const nivel of catalogo.niveis) {
     const fases = catalogo.fases.map((f, i) => ({ ...f, i })).filter(f => f.nivel === nivel.nivel);
     const liberado = faseLiberada(fases[0].i);
     const soma = fases.reduce((t, f) => t + (jogo.estrelas[f.id] || 0), 0);
+    const concluido = jogo.niveisConcluidos.includes(nivel.nivel);
+    const nos = [...fases, { trofeu: true }];
+    const linhas = Math.ceil(nos.length / cols);
+    const pos = nos.map((_, k) => {
+      const r = Math.floor(k / cols);
+      let c = k % cols;
+      if (r % 2) c = cols - 1 - c;                       // trilha em zigue-zague
+      return { x: ((c + 0.5) / cols) * 1000, y: r * ALTURA_LINHA + ALTURA_LINHA / 2 };
+    });
+    let d = `M ${pos[0].x} ${pos[0].y}`;
+    for (let k = 1; k < pos.length; k++) {
+      const a = pos[k - 1], b = pos[k];
+      if (a.y === b.y) d += ` L ${b.x} ${b.y}`;
+      else { const lado = a.x > 500 ? 1 : -1; d += ` C ${a.x + lado * 160} ${a.y}, ${b.x + lado * 160} ${b.y}, ${b.x} ${b.y}`; }
+    }
+    const altura = linhas * ALTURA_LINHA;
+    const deco = DECORACAO_ILHA[nivel.nivel] || [];
     const sec = document.createElement("section");
-    sec.className = "nivel" + (liberado ? "" : " bloqueado");
+    sec.className = `ilha ilha-${nivel.nivel}` + (liberado ? "" : " bloqueado");
     sec.innerHTML = `
       <div class="nivel-cabecalho">
         <span class="nivel-icone" aria-hidden="true">${nivel.icone}</span>
-        <div><h3>Nível ${nivel.nivel}: ${nivel.nome}</h3><p>${nivel.regiao} · Conceito: ${nivel.conceito}</p></div>
+        <div><h3>Nível ${nivel.nivel}: ${nivel.nome}</h3><p>${nivel.regiao} · Conceito: <b>${nivel.conceito}</b></p></div>
         <span class="selo">${liberado ? "" : "🔒 "}⭐ ${soma}/${fases.length * 3}</span>
       </div>
-      <div class="grade-fases"></div>`;
-    const grade = sec.querySelector(".grade-fases");
-    for (const f of fases) {
-      const b = document.createElement("button");
-      b.className = "botao-fase";
+      <div class="trilha" style="height:${altura}px">
+        <svg class="caminho" viewBox="0 0 1000 ${altura}" preserveAspectRatio="none" aria-hidden="true">
+          <path d="${d}" class="caminho-borda"/><path d="${d}" class="caminho-meio"/>
+        </svg>
+        ${deco.map((e, k) => `<span class="deco" aria-hidden="true" style="left:${[6, 88, 48, 92, 4][k]}%;top:${[8, 30, 52, 82, 70][k]}%">${e}</span>`).join("")}
+      </div>
+      ${liberado ? "" : `<p class="aviso-bloqueio">🔒 Termine o nível ${nivel.nivel - 1} para chegar a esta ilha!</p>`}`;
+    const trilha = sec.querySelector(".trilha");
+    nos.forEach((f, k) => {
+      const { x, y } = pos[k];
+      if (f.trofeu) {
+        const t = document.createElement("div");
+        t.className = "no-trofeu" + (concluido ? " ganho" : "");
+        t.style.left = x / 10 + "%"; t.style.top = y + "px";
+        t.innerHTML = `<span aria-hidden="true">🏆</span><small>${concluido ? "Prêmio ganho!" : "Prêmio"}</small>`;
+        t.title = "Termine todas as fases do nível para ganhar o prêmio";
+        trilha.appendChild(t);
+        return;
+      }
       const ok = faseLiberada(f.i);
-      if (ok && !jogo.estrelas[f.id] && !caixa.querySelector(".proxima")) b.classList.add("proxima");
-      b.disabled = !ok;
       const e = jogo.estrelas[f.id] || 0;
-      b.innerHTML = `<b>${ok ? f.id : "🔒"}</b><span>${f.nome}</span><span class="estrelas" aria-label="${e} estrelas">${textoEstrelas(e)}</span>`;
+      const b = document.createElement("button");
+      b.className = "no-fase" + (e ? " feita" : "");
+      b.disabled = !ok;
+      b.style.left = x / 10 + "%"; b.style.top = y + "px";
+      const proxima = ok && !e && !marcouProxima;
+      if (proxima) { marcouProxima = true; b.classList.add("proxima"); }
+      b.setAttribute("aria-label", `Fase ${f.id}: ${f.nome}. ${ok ? `${e} de 3 estrelas` : "bloqueada"}`);
+      b.innerHTML = `
+        ${proxima ? `<span class="aqui" aria-hidden="true">${onibusMascoteSvg(aparenciaOnibus().cor)}</span>` : ""}
+        <span class="bolha"><b>${ok ? f.id : "🔒"}</b></span>
+        <span class="estrelas" aria-hidden="true">${[1, 2, 3].map(n => `<i class="${n <= e ? "on" : ""}">★</i>`).join("")}</span>
+        <span class="nome">${f.nome}</span>`;
       b.addEventListener("click", () => abrirFase(f.id));
-      grade.appendChild(b);
-    }
+      trilha.appendChild(b);
+    });
     caixa.appendChild(sec);
   }
+  caixa.querySelector(".proxima")?.scrollIntoView({ block: "center", behavior: "instant" });
 }
+matchMedia("(max-width: 520px)").addEventListener("change", () => {
+  if ($("#tela-fases").classList.contains("ativa")) renderFases();
+});
 
 // ---------------- fase ----------------
-const mapa = new Mapa($("#mapa"));
+// Mapa 3D quando o aparelho aguenta; senão (ou com ?2d no endereço) o mapa 2D.
+async function criarMapa(canvas) {
+  if (!new URLSearchParams(location.search).has("2d")) {
+    try {
+      const { Mapa3D } = await import("./mapa3d.js");
+      return new Mapa3D(canvas);
+    } catch (e) {
+      console.info("3D indisponível, usando o mapa 2D:", e?.message);
+      const novo = canvas.cloneNode();        // canvas limpo, sem contexto WebGL
+      canvas.replaceWith(novo);
+      canvas = novo;
+    }
+  }
+  document.body.classList.add("mapa-2d");
+  return new Mapa(canvas);
+}
+// O 3D carrega em segundo plano: a tela inicial e a trilha aparecem sem esperar.
+let mapa = { carregar() {}, reiniciar() {}, mostrarPrevia() {}, animarPasso: async () => false, comemorar() {} };
+const mapaPronto = criarMapa($("#mapa")).then(m => (mapa = m));
+
+// ----- prévia do caminho (linha fantasma antes de executar) -----
+let timerPrevia = null;
+let pedidoPrevia = 0;
+function agendarPrevia() {
+  clearTimeout(timerPrevia);
+  pedidoPrevia++;
+  mapa.mostrarPrevia(null);
+  if (!fase || !editor.programa.length) return;
+  const meu = pedidoPrevia;
+  timerPrevia = setTimeout(async () => {
+    try {
+      const r = await api("/executar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fase: fase.id, programa: editor.programa, dia, previa: true }),
+      });
+      if (meu === pedidoPrevia && !executando && !resultado) mapa.mostrarPrevia(r.passos);
+    } catch { /* programa incompleto ou sem internet: fica sem prévia */ }
+  }, 350);
+}
 const editor = new Editor({
   paleta: $("#paleta"),
   programa: $("#programa"),
@@ -154,6 +241,8 @@ const editor = new Editor({
       jogo.programas[faseBase.id] = programa;
       guardar();
     }
+    agendarPrevia();
+    atualizarControles();
   },
   aoAvisar: texto => falaGraca(texto, "alerta"),
   aoAdicionar: (no, el) => {
@@ -231,11 +320,12 @@ function trocarDia(i) {
   mapa.carregar(fase, aparenciaOnibus());
   renderDias();
   atualizarInfo();
+  agendarPrevia();
 }
 
 async function abrirFase(id) {
   try {
-    faseBase = await api("/fases/" + encodeURIComponent(id));
+    [faseBase] = await Promise.all([api("/fases/" + encodeURIComponent(id)), mapaPronto]);
   } catch (e) {
     abrirJanela(`<div class="grande-emoji">🛠️</div><h2 id="janela-titulo">Ops!</h2><p>Não consegui carregar a fase. ${e.message}</p>
       <div class="acoes"><button class="botao" id="j-ok">Voltar</button></div>`,
@@ -291,6 +381,7 @@ $("#fala-graca").addEventListener("click", () => $(".missao").classList.toggle("
 
 // ----- execução -----
 function atualizarControles() {
+  $("#botao-executar").classList.toggle("chamando", !executando && !resultado && editor.programa.length > 0);
   $("#botao-executar").disabled = executando;
   $("#botao-passo").disabled = executando;
   $("#botao-dica").disabled = executando;
@@ -512,6 +603,7 @@ $("#botao-reiniciar").addEventListener("click", () => {
   editor.destacar(null);
   $("#info-bloco").textContent = "";
   atualizarInfo();
+  agendarPrevia();
 });
 $("#botao-limpar").addEventListener("click", () => editor.limpar());
 function mostrarVelocidade() {
@@ -643,6 +735,7 @@ function equipar(item) {
   if (item.categoria === "buzina") som.buzina(item.id);
   else som.clique();
   guardar();
+  desenharMascotes();
   renderGaragem();
 }
 
@@ -679,10 +772,16 @@ $("#botao-testar-buzina").addEventListener("click", () => som.buzina(jogo.equipa
 document.addEventListener("keydown", e => { if (e.key === "Escape") fecharJanela(); });
 
 // ---------------- partida ----------------
+function desenharMascotes() {
+  document.querySelectorAll("[data-mascote]").forEach(el => (el.innerHTML = onibusMascoteSvg(aparenciaOnibus().cor)));
+}
+
 async function iniciar() {
   atualizarPasses();
+  desenharMascotes();
   try {
     [catalogo, loja] = await Promise.all([api("/fases"), api("/loja")]);
+    desenharMascotes();
   } catch (e) {
     abrirJanela(`<div class="grande-emoji">🛠️</div><h2 id="janela-titulo">Garagem fechada</h2>
       <p>Não consegui falar com o servidor do jogo. Verifique a internet e tente de novo.</p>

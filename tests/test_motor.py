@@ -158,6 +158,14 @@ class TestNivel3(unittest.TestCase):
         r = executar(fase, fase["solucao"], dia=2)
         self.assertEqual(r["dia_mostrado"], 2)
 
+    def test_previa_mostra_o_dia_pedido_mesmo_se_outro_falhar(self):
+        fase = FASES["3.1"]
+        prog = [b("seguir"), b("seguir"), b("parar_no_ponto")] + [b("seguir")] * 4 + [b("parar_no_ponto")]
+        r = executar(fase, prog, dia=0, previa=True)
+        self.assertEqual(r["dia_mostrado"], 0)
+        self.assertNotIn("estrelas", r)   # a prévia não entrega o resultado
+        self.assertEqual(len(r["passos"]), 8)
+
     def test_condicao_invalida(self):
         with self.assertRaises(ProgramaInvalido):
             executar(FASES["3.1"], [{"id": "s", "tipo": "se", "cond": "chover", "corpo": []}])

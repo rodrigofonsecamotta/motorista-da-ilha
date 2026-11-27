@@ -128,3 +128,25 @@ export function desenharOnibus(c, cx, cy, tam, angulo, cor = "#f5c400", adesivo 
   }
   c.restore();
 }
+
+// Ônibus mascote (de lado, com olhinhos) para o logo, a tela inicial e a trilha de fases.
+export function onibusMascoteSvg(cor = "#f5c400", { piscar = true } = {}) {
+  return `<svg class="mascote" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="110" cy="122" rx="92" ry="7" fill="rgba(0,0,0,.15)"/>
+    <rect x="12" y="14" width="196" height="92" rx="26" fill="${cor}" stroke="#2b2238" stroke-width="5"/>
+    <rect x="12" y="74" width="196" height="12" fill="#fff" opacity=".9"/>
+    <rect x="30" y="28" width="34" height="30" rx="8" fill="#bfe6ff" stroke="#2b2238" stroke-width="4"/>
+    <rect x="72" y="28" width="34" height="30" rx="8" fill="#bfe6ff" stroke="#2b2238" stroke-width="4"/>
+    <rect x="114" y="28" width="34" height="30" rx="8" fill="#bfe6ff" stroke="#2b2238" stroke-width="4"/>
+    <path d="M160 28 h26 q14 0 14 16 v22 h-40 z" fill="#ffffff" stroke="#2b2238" stroke-width="4"/>
+    <g class="${piscar ? "olhos-piscam" : ""}">
+      <ellipse cx="174" cy="47" rx="7" ry="9" fill="#2b2238"/><ellipse cx="190" cy="47" rx="6" ry="8" fill="#2b2238"/>
+      <circle cx="176" cy="44" r="2.5" fill="#fff"/><circle cx="192" cy="44" r="2" fill="#fff"/>
+    </g>
+    <path d="M176 60 q8 6 16 0" fill="none" stroke="#2b2238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="198" cy="62" r="5" fill="#ff8a8a" opacity=".7"/>
+    <rect x="200" y="78" width="10" height="10" rx="3" fill="#fff3a0" stroke="#2b2238" stroke-width="3"/>
+    <g class="roda"><circle cx="58" cy="106" r="17" fill="#2b2238"/><circle cx="58" cy="106" r="7" fill="#adb5bd"/></g>
+    <g class="roda"><circle cx="164" cy="106" r="17" fill="#2b2238"/><circle cx="164" cy="106" r="7" fill="#adb5bd"/></g>
+  </svg>`;
+}

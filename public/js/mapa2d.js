@@ -1,9 +1,10 @@
-// Renderização do mapa da cidade (vista de cima, em grade) e animação do ônibus.
+// Mapa 2D (vista de cima). É a reserva para aparelhos sem 3D (WebGL); o principal é mapa3d.js.
 // Um único laço de desenho cuida de tudo: animação dos passos, efeitos (embarque,
 // batida, confete) e as animações "paradas" (ponto pulsando, passageiro acenando).
 import { desenharOnibus } from "./avatar.js";
 
 const DIRS = ["N", "L", "S", "O"];
+const DELTA = { N: [0, -1], L: [1, 0], S: [0, 1], O: [-1, 0] };
 const FONTE_EMOJI = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
 const CORES_CASA = ["#f27b6b", "#6bb4f2", "#f2c76b", "#b48af2", "#7fd6b0", "#f29bc9"];
 const CORES_PREDIO = ["#8fa8c8", "#c8a68f", "#a8c88f", "#c88fb2", "#9d9dc2", "#d3b86a"];
@@ -25,6 +26,7 @@ export class Mapa {
     this.token = 0;
     this.anim = null;
     this.efeitos = [];
+    this.previa = null;
     this.ultimoQuadro = 0;
     new ResizeObserver(() => this.ajustar()).observe(canvas.parentElement);
     const laco = agora => { this.quadro(agora); requestAnimationFrame(laco); };
@@ -71,6 +73,39 @@ export class Mapa {
   ehRua(x, y) {
     const m = this.fase.mapa;
     return y >= 0 && y < m.length && x >= 0 && x < m[y].length && m[y][x] === ".";
+  }
+
+  mostrarPrevia(passos) { this.previa = passos; }
+
+  // Linha fantasma do caminho que o programa vai fazer + números das casas à frente.
+  desenharGuias() {
+    const c = this.c, T = this.tile;
+    if (this.previa?.length && !this.anim && this.rastro.length < 2) {
+      c.save();
+      c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = T * 0.07; c.lineCap = "round";
+      c.setLineDash([T * 0.02, T * 0.14]);
+      c.beginPath();
+      let [x, y] = this.fase.inicio.pos;
+      c.moveTo((x + 0.5) * T, (y + 0.5) * T);
+      for (const p of this.previa) if (p.acao === "seguir") c.lineTo((p.x + 0.5) * T, (p.y + 0.5) * T);
+      c.stroke();
+      c.restore();
+    }
+    if (this.anim) return;
+    const dir = DIRS[Math.round(this.estado.ang / (Math.PI / 2)) % 4];
+    const [dx, dy] = DELTA[dir] || [0, 0];
+    let x = Math.round(this.estado.x), y = Math.round(this.estado.y);
+    for (let n = 1; n <= 9; n++) {
+      x += dx; y += dy;
+      if (!this.ehRua(x, y)) break;
+      c.globalAlpha = Math.max(0.35, 1 - (n - 1) * 0.1);
+      c.fillStyle = "#fff";
+      c.beginPath(); c.arc((x + 0.5) * T, (y + 0.5) * T, T * 0.15, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#1f5fb0"; c.font = `800 ${T * 0.2}px sans-serif`;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(String(n), (x + 0.5) * T, (y + 0.52) * T);
+      c.globalAlpha = 1;
+    }
   }
 
   // Anima a transição até o estado descrito pelo passo vindo do servidor.
@@ -191,6 +226,7 @@ export class Mapa {
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.drawImage(this.fundo, 0, 0); c.restore();
 
     this.desenharRastro();
+    this.desenharGuias();
     const [gx, gy] = this.fase.inicio.pos;
     this.emoji("🅿️", (gx + 0.18) * T, (gy + 0.18) * T, T * 0.22);
     this.fase.semaforos.forEach(s => this.desenharSemaforo(s, agora));

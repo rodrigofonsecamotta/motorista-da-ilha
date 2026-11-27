@@ -12,6 +12,11 @@ Este MVP segue a seção 13 do Documento de Design:
   o mesmo programa precisa funcionar em todos, por isso o bloco `se` (tem passageiro aqui? / sinal vermelho à frente?)
 - Arrastar blocos funciona com mouse e com o dedo (segure e arraste); no celular a barra de controles fica presa embaixo
 - O último programa de cada fase fica salvo no navegador
+- **Mapa em 3D** (Three.js, guardado em `public/vendor/three/`, licença MIT) com câmera fixa mostrando a ilha inteira;
+  aparelhos sem WebGL usam o mapa 2D automaticamente (dá para forçar com `?2d` no endereço)
+- A rua é dividida em **casas numeradas** (1, 2, 3… à frente do ônibus = quantos `seguir` até lá) e uma
+  **prévia do caminho** aparece enquanto a criança monta o programa
+- Visual de desenho animado: céu com nuvens, ônibus mascote com olhinhos e a lista de fases como trilha em ilhas
 - Bloco em execução destacado, **passo a passo**, 3 velocidades e **dicas progressivas**
 - **Estrelas** (missão / sem infrações / blocos ideais) e **passes de ônibus**
 - **Garagem** com personalização gratuita (pele, cabelo, cadeira de rodas) e loja com itens ganhos jogando
@@ -39,7 +44,7 @@ cada passo do ônibus, e o navegador anima esses passos.
 | --- | --- |
 | `GET /api/fases` | Lista os níveis e as fases |
 | `GET /api/fases/<id>` | Dados de uma fase (sem a solução) |
-| `POST /api/executar` | `{fase, programa, dia?}` → passos, resultado e estrelas (fases com dias também devolvem `dias` e `dia_mostrado`) |
+| `POST /api/executar` | `{fase, programa, dia?, previa?}` → passos, resultado e estrelas (fases com dias também devolvem `dias` e `dia_mostrado`; com `previa: true` volta só o caminho do dia pedido) |
 | `GET /api/dica/<id>?n=1..3` | Dica progressiva (nunca a solução inteira) |
 | `GET /api/loja` | Itens da garagem |
 

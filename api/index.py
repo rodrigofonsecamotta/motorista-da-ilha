@@ -74,7 +74,7 @@ def executar_programa():
     if not fase:
         return erro("Fase não encontrada.", 404)
     try:
-        resultado = executar(fase, dados.get("programa"), dia=dados.get("dia", 0))
+        resultado = executar(fase, dados.get("programa"), dia=dados.get("dia", 0), previa=dados.get("previa") is True)
     except ProgramaInvalido as e:
         return erro(str(e))
     return jsonify(resultado)

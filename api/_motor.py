@@ -285,19 +285,21 @@ def _simular(fase, programa, total):
     return resultado
 
 
-def executar(fase, programa, dia=0):
+def executar(fase, programa, dia=0, previa=False):
     """Executa o programa em todos os dias da fase e devolve o resultado combinado.
 
     Os passos devolvidos são os do primeiro dia que deu errado (para a criança ver o
-    problema) ou, se tudo deu certo, os do dia que ela estava olhando (`dia`)."""
+    problema) ou, se tudo deu certo, os do dia que ela estava olhando (`dia`).
+    Com `previa=True` devolve só o caminho do `dia` pedido (linha fantasma no mapa)."""
     total = _validar_programa(fase, programa)
     versoes = cenarios(fase)
     resultados = [_simular(v, programa, total) for v in versoes]
-    if len(versoes) == 1:
-        return resultados[0]
-
     if not isinstance(dia, int) or isinstance(dia, bool) or not 0 <= dia < len(versoes):
         dia = 0
+    if previa:
+        return {"passos": resultados[dia]["passos"], "dia_mostrado": dia}
+    if len(versoes) == 1:
+        return resultados[0]
     pior = min(range(len(resultados)), key=lambda i: (resultados[i]["estrelas"], i != dia))
     mostrar = pior if resultados[pior]["estrelas"] < resultados[dia]["estrelas"] else dia
     final = dict(resultados[mostrar])

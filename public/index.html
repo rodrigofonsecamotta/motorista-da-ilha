@@ -11,8 +11,12 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+  <div class="ceu" aria-hidden="true">
+    <div class="sol"></div>
+    <div class="nuvem n1"></div><div class="nuvem n2"></div><div class="nuvem n3"></div>
+  </div>
   <header class="topo">
-    <button class="logo" data-ir="fases" aria-label="Ir para as fases">🚌 <span>Motorista da Ilha</span></button>
+    <button class="logo" data-ir="fases" aria-label="Ir para as fases"><span class="logo-onibus" data-mascote></span> <span class="logo-texto">Motorista <b>da Ilha</b></span></button>
     <div class="topo-direita">
       <div class="passes" title="Passes de ônibus"><span aria-hidden="true">🎫</span> <b id="contador-passes">0</b> <small>passes</small></div>
       <button class="botao-topo" data-ir="fases">🗺️ <span>Fases</span></button>
@@ -24,8 +28,11 @@
   <!-- ===== INÍCIO ===== -->
   <main id="tela-inicio" class="tela ativa">
     <div class="inicio-cartao">
-      <div class="inicio-onibus" aria-hidden="true">🚌</div>
-      <h1>Motorista da Ilha</h1>
+      <div class="inicio-cena" aria-hidden="true">
+        <div class="inicio-onibus" data-mascote></div>
+        <div class="inicio-estrada"></div>
+      </div>
+      <h1 class="titulo-colorido"><span>Motorista</span> <span>da Ilha</span></h1>
       <p class="inicio-sub">Monte programas com blocos e leve os passageiros pela cidade!</p>
       <div class="graca-fala grande">
         <div class="graca-rosto" aria-hidden="true">👩🏾‍🔧</div>
@@ -42,8 +49,8 @@
 
   <!-- ===== FASES ===== -->
   <main id="tela-fases" class="tela">
-    <h2 class="titulo-tela">Escolha uma fase, <span id="nome-motorista">motorista</span>!</h2>
-    <div id="lista-niveis"></div>
+    <h2 class="titulo-tela">Escolha uma fase, <span id="nome-motorista">motorista</span>! 🗺️</h2>
+    <div id="lista-niveis" class="mar"></div>
   </main>
 
   <!-- ===== FASE ===== -->
