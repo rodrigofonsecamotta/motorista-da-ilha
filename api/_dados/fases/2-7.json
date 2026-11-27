@@ -2,7 +2,7 @@
   "id": "2.7",
   "nivel": 2,
   "nome": "Sinal demorado",
-  "missao": "Leve o Theo até a Praia. O sinal demora para abrir! Limite: 9 blocos.",
+  "missao": "Leve o Theo até a Escola Beira-Mar. O sinal demora para abrir! Limite: 9 blocos.",
   "fala": "Esse semáforo é dos lentos: ele só fica verde no turno 5. Conte os turnos com cuidado!",
   "mapa": [
     "########",
@@ -19,15 +19,15 @@
   "passageiros": [
     {
       "nome": "Theo",
-      "tipo": "turista",
+      "tipo": "aluno",
       "icone": "🧒🏻",
       "origem": null,
       "destino": [
         7,
         1
       ],
-      "destino_nome": "Praia",
-      "destino_icone": "🏖️"
+      "destino_nome": "Escola Beira-Mar",
+      "destino_icone": "🏫"
     }
   ],
   "semaforos": [

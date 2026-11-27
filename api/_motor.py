@@ -259,7 +259,7 @@ def _simular(fase, programa, total):
         if pendente["estado"] == "esperando":
             msg = f"{pendente['nome']} ainda está esperando no ponto!"
         else:
-            msg = f"{pendente['nome']} ainda não chegou em: {pendente['destino_nome']}."
+            msg = f"{pendente['nome']} ainda não chegou na {pendente['destino_nome']}."
         ultimo = sim.passos[-1]["bloco"] if sim.passos else None
         resultado.update(sucesso=False, estrelas=0, motivo="incompleto", mensagem=msg, bloco=ultimo)
         return resultado

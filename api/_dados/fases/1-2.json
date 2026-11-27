@@ -2,7 +2,7 @@
   "id": "1.2",
   "nivel": 1,
   "nome": "A primeira curva",
-  "missao": "Leve a Júlia até a Praça. Ela fica depois da curva.",
+  "missao": "Leve a Júlia até a Escola Coqueiral. Ela fica depois da curva.",
   "fala": "Agora tem uma curva! Lembre: virar não anda, só gira o ônibus.",
   "mapa": [
     "#####",
@@ -21,15 +21,15 @@
   "passageiros": [
     {
       "nome": "Júlia",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "👧🏽",
       "origem": null,
       "destino": [
         2,
         3
       ],
-      "destino_nome": "Praça",
-      "destino_icone": "🌳"
+      "destino_nome": "Escola Coqueiral",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

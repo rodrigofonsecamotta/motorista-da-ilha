@@ -2,8 +2,8 @@
   "id": "3.6",
   "nivel": 3,
   "nome": "Grande final do Centro",
-  "missao": "Dê a volta, leve os passageiros e respeite o sinal, em todos os dias!",
-  "fala": "O grande desafio do Centro! Passageiros diferentes e um sinal que muda. Junte tudo o que você aprendeu.",
+  "missao": "Dê a volta, leve os alunos para a escola e respeite o sinal, em todos os dias!",
+  "fala": "O grande desafio do Centro! Alunos diferentes e um sinal que muda. Junte tudo o que você aprendeu.",
   "mapa": [
     ".....",
     ".###.",
@@ -26,7 +26,7 @@
       "passageiros": [
         {
           "nome": "Leo",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👦🏾",
           "origem": [
             2,
@@ -36,8 +36,8 @@
             4,
             3
           ],
-          "destino_nome": "Praça",
-          "destino_icone": "⛲"
+          "destino_nome": "Escola Coqueiral",
+          "destino_icone": "🏫"
         }
       ],
       "semaforos": [
@@ -55,7 +55,7 @@
       "passageiros": [
         {
           "nome": "Leo",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👦🏾",
           "origem": [
             4,
@@ -65,12 +65,12 @@
             1,
             4
           ],
-          "destino_nome": "Praça",
-          "destino_icone": "⛲"
+          "destino_nome": "Escola Coqueiral",
+          "destino_icone": "🏫"
         },
         {
           "nome": "Mia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏽",
           "origem": [
             3,
@@ -80,8 +80,8 @@
             4,
             4
           ],
-          "destino_nome": "Museu",
-          "destino_icone": "🏛️"
+          "destino_nome": "Escola Girassol",
+          "destino_icone": "🏫"
         }
       ],
       "semaforos": [
@@ -99,7 +99,7 @@
       "passageiros": [
         {
           "nome": "Mia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏽",
           "origem": [
             1,
@@ -109,8 +109,8 @@
             3,
             4
           ],
-          "destino_nome": "Museu",
-          "destino_icone": "🏛️"
+          "destino_nome": "Escola Girassol",
+          "destino_icone": "🏫"
         }
       ],
       "semaforos": [

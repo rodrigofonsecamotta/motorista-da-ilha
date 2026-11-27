@@ -1,9 +1,9 @@
 {
   "id": "1.5",
   "nivel": 1,
-  "nome": "Dona Lúcia vai à feira",
-  "missao": "Busque a Dona Lúcia e leve ela até a Feira.",
-  "fala": "A Dona Lúcia gosta de chegar cedo na feira. Cuidado com a curva: o ônibus está olhando para baixo!",
+  "nome": "Luísa não quer se atrasar",
+  "missao": "Busque a Luísa e leve ela até a Escola Maré Alta.",
+  "fala": "A Luísa gosta de chegar cedo na escola. Cuidado com a curva: o ônibus está olhando para baixo!",
   "mapa": [
     ".####",
     ".####",
@@ -19,9 +19,9 @@
   },
   "passageiros": [
     {
-      "nome": "Dona Lúcia",
-      "tipo": "idosa",
-      "icone": "👵🏽",
+      "nome": "Luísa",
+      "tipo": "aluno",
+      "icone": "👧🏽",
       "origem": [
         0,
         2
@@ -30,8 +30,8 @@
         3,
         2
       ],
-      "destino_nome": "Feira",
-      "destino_icone": "🍉"
+      "destino_nome": "Escola Maré Alta",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [
@@ -43,7 +43,7 @@
   "blocos_ideais": 8,
   "dicas": [
     "Imagine que você é o motorista: quando o ônibus olha para baixo, a esquerda dele fica para o lado direito da tela.",
-    "Busque a Dona Lúcia antes de virar."
+    "Busque a Luísa antes de virar."
   ],
   "solucao": [
     {

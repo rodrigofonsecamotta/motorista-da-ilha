@@ -17,6 +17,9 @@ Este MVP segue a seção 13 do Documento de Design:
 - A rua é dividida em **casas numeradas** (1, 2, 3… à frente do ônibus = quantos `seguir` até lá) e uma
   **prévia do caminho** aparece enquanto a criança monta o programa
 - Visual de desenho animado: céu com nuvens, ônibus mascote com olhinhos e a lista de fases como trilha em ilhas
+- Ônibus escolar: todos os passageiros são crianças e todo ponto de entrega é uma escola (prédio com sino e bandeira no 3D);
+  na parada as crianças descem pela porta, caminham até a escola e dão tchau
+- Modo de teste: `?liberar` no endereço abre todas as fases só naquele navegador; `?bloquear` volta ao normal
 - Bloco em execução destacado, **passo a passo**, 3 velocidades e **dicas progressivas**
 - **Estrelas** (missão / sem infrações / blocos ideais) e **passes de ônibus**
 - **Garagem** com personalização gratuita (pele, cabelo, cadeira de rodas) e loja com itens ganhos jogando

@@ -2,7 +2,7 @@
   "id": "2.3",
   "nivel": 2,
   "nome": "Avenida com curva",
-  "missao": "Leve o Seu Jorge até a Loja de ferramentas. Limite: 8 blocos.",
+  "missao": "Leve o Jorginho até a Escola Gaivota. Limite: 8 blocos.",
   "fala": "Nesta fase você tem um limite de blocos. O repetir vai te ajudar a economizar!",
   "mapa": [
     ".....",
@@ -20,16 +20,16 @@
   },
   "passageiros": [
     {
-      "nome": "Seu Jorge",
-      "tipo": "idoso",
-      "icone": "👴🏿",
+      "nome": "Jorginho",
+      "tipo": "aluno",
+      "icone": "👦🏿",
       "origem": null,
       "destino": [
         4,
         4
       ],
-      "destino_nome": "Loja de ferramentas",
-      "destino_icone": "🔧"
+      "destino_nome": "Escola Gaivota",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

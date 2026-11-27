@@ -2,7 +2,7 @@
   "id": "2.2",
   "nivel": 2,
   "nome": "Esperando o sinal",
-  "missao": "Leve a Marina até o Cinema sem furar o sinal vermelho.",
+  "missao": "Leve a Nina até a Escola Caracol sem furar o sinal vermelho.",
   "fala": "Olha o semáforo! Quando estiver vermelho, use o bloco esperar. Cada bloco que o ônibus faz leva um turno, e o sinal fica verde depois de 3 turnos.",
   "mapa": [
     "#####",
@@ -18,16 +18,16 @@
   },
   "passageiros": [
     {
-      "nome": "Marina",
-      "tipo": "trabalhadora",
-      "icone": "👩🏾",
+      "nome": "Nina",
+      "tipo": "aluno",
+      "icone": "👧🏾",
       "origem": null,
       "destino": [
         4,
         1
       ],
-      "destino_nome": "Cinema",
-      "destino_icone": "🎬"
+      "destino_nome": "Escola Caracol",
+      "destino_icone": "🏫"
     }
   ],
   "semaforos": [

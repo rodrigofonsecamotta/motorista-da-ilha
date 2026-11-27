@@ -2,7 +2,7 @@
   "id": "3.4",
   "nivel": 3,
   "nome": "Sinal demorado",
-  "missao": "Leve o Seu Jorge até o Hospital. Às vezes o sinal demora dois turnos!",
+  "missao": "Leve o Jorginho até a Escola Golfinho. Às vezes o sinal demora dois turnos!",
   "fala": "Este sinal às vezes fica vermelho por mais tempo. Um se só espera uma vez... E se você repetir a pergunta?",
   "mapa": [
     ".......",
@@ -18,16 +18,16 @@
   },
   "passageiros": [
     {
-      "nome": "Seu Jorge",
-      "tipo": "passageiro",
-      "icone": "👨🏿‍🦳",
+      "nome": "Jorginho",
+      "tipo": "aluno",
+      "icone": "👦🏿",
       "origem": null,
       "destino": [
         6,
         0
       ],
-      "destino_nome": "Hospital",
-      "destino_icone": "🏥"
+      "destino_nome": "Escola Golfinho",
+      "destino_icone": "🏫"
     }
   ],
   "semaforos": [],

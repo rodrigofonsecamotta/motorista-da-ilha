@@ -2,7 +2,7 @@
   "id": "2.6",
   "nivel": 2,
   "nome": "A escadaria",
-  "missao": "Leve a Sofia até o Museu pela rua em escadinha. Limite: 9 blocos.",
+  "missao": "Leve a Sofia até a Escola Girassol pela rua em escadinha. Limite: 9 blocos.",
   "fala": "Lembra do zigue-zague? Agora a escada é maior. Procure o pedaço que se repete!",
   "mapa": [
     "..####",
@@ -21,15 +21,15 @@
   "passageiros": [
     {
       "nome": "Sofia",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "👧🏿",
       "origem": null,
       "destino": [
         5,
         4
       ],
-      "destino_nome": "Museu",
-      "destino_icone": "🏛️"
+      "destino_nome": "Escola Girassol",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

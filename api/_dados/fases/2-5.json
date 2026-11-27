@@ -1,8 +1,8 @@
 {
   "id": "2.5",
   "nivel": 2,
-  "nome": "Passageiro no meio do caminho",
-  "missao": "Busque o Rafa no meio da avenida e leve ele até o Shopping.",
+  "nome": "Aluno no meio do caminho",
+  "missao": "Busque o Rafa no meio da avenida e leve ele até a Escola Cata-Vento.",
   "fala": "O Rafa está no meio da avenida. Repare que o caminho antes e depois dele tem o mesmo tamanho!",
   "mapa": [
     "#########",
@@ -19,8 +19,8 @@
   "passageiros": [
     {
       "nome": "Rafa",
-      "tipo": "estudante",
-      "icone": "🧑🏽",
+      "tipo": "aluno",
+      "icone": "🧒🏽",
       "origem": [
         4,
         1
@@ -29,8 +29,8 @@
         8,
         1
       ],
-      "destino_nome": "Shopping",
-      "destino_icone": "🛍️"
+      "destino_nome": "Escola Cata-Vento",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [
@@ -43,7 +43,7 @@
   ],
   "blocos_ideais": 6,
   "dicas": [
-    "São 4 quarteirões até o Rafa e mais 4 até o shopping.",
+    "São 4 casas até o Rafa e mais 4 até a escola.",
     "Desafio extra: dá para colocar um repetir dentro de outro!"
   ],
   "solucao": [

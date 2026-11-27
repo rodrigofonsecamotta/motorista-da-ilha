@@ -114,6 +114,12 @@ const texturaPonto = () => texturaCanvas(128, 128, (c) => {
   c.strokeRect(12, 12, 104, 104);
 });
 
+const texturaPlacaEscola = () => texturaCanvas(256, 64, (c, W, H) => {
+  c.fillStyle = "#1c7ed6"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#ffffff"; c.font = `800 44px ${FONTE}`;
+  c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("ESCOLA", W / 2, H / 2 + 3);
+});
+
 const texturaFaixa = () => texturaCanvas(128, 128, (c) => {
   c.fillStyle = "rgba(255,255,255,.92)";
   for (let i = 0; i < 5; i++) c.fillRect(16 + i * 21, 2, 12, 26);
@@ -156,6 +162,14 @@ function criarOnibus(cor) {
   add(caixa(0.505, 0.04, 0.86, "#ffffff", 0, 0.21, 0));
   add(caixa(0.42, 0.14, 0.02, "#bfe6ff", 0, 0.33, -0.43));
   add(caixa(0.46, 0.05, 0.05, "#868e96", 0, 0.15, -0.43));
+  // portas (uma de cada lado): abrem quando as crianças sobem ou descem
+  const portas = {};
+  for (const lado of [-1, 1]) {
+    add(caixa(0.012, 0.21, 0.17, "#1b2433", lado * 0.252, 0.25, -0.24)).castShadow = false;
+    const p = add(caixa(0.014, 0.2, 0.16, "#dff3ff", lado * 0.258, 0.25, -0.24));
+    p.castShadow = false;
+    portas[lado] = p;
+  }
   // olhinhos no para-brisa: o ônibus é o mascote
   for (const lado of [-1, 1]) {
     const olho = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), toon("#ffffff"));
@@ -173,7 +187,7 @@ function criarOnibus(cor) {
     r.castShadow = true;
     g.add(r); rodas.push(r);
   }
-  g.userData = { corpo, rodas };
+  g.userData = { corpo, rodas, portas };
   return g;
 }
 
@@ -195,6 +209,8 @@ export class Mapa3D {
     this.fase = null;
     this.anim = null;
     this.efeitos = [];
+    this.portaAberta = {};
+    this.bandeiras = [];
     this.previa = null;
     this.ultimo = 0;
     this.texPonto = texturaPonto();
@@ -241,18 +257,26 @@ export class Mapa3D {
     // a ilha: água, areia e o gramado
     const agua = new THREE.Mesh(new THREE.CircleGeometry(Math.max(W, H) * 2.2, 48), toon("#4fc3f7"));
     agua.rotation.x = -Math.PI / 2; agua.position.y = -0.2; agua.receiveShadow = true;
-    const areia = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6, 0.3, H + 1.6), toon("#ffe8a3"));
+    // escola na beira da ilha (parada de esquina): a praia cresce para caber o prédio
+    const escolasFora = [...(this.localizarEscolas().values())].filter(e => e.fora);
+    const extraX = escolasFora.some(e => e.x < 0 || e.x >= W) ? 1.4 : 0;
+    const extraZ = escolasFora.some(e => e.y < 0 || e.y >= H) ? 1.4 : 0;
+    const areia = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6 + extraX, 0.3, H + 1.6 + extraZ), toon("#ffe8a3"));
     areia.position.y = -0.27; areia.receiveShadow = true;
     const base = new THREE.Mesh(new THREE.BoxGeometry(W + 0.8, 0.3, H + 0.8), toon(nivel === 3 ? "#b5d99c" : "#8fd16a"));
     base.position.y = -0.15; base.receiveShadow = true;
     this.mundo.add(agua, areia, base);
 
+    const escolas = this.localizarEscolas();
+    this.bandeiras = [];
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         if (this.ehRua(x, y)) this.criarRua(x, y);
+        else if (escolas.has(x + "," + y)) this.criarEscola(escolas.get(x + "," + y));
         else this.criarQuarteirao(x, y, nivel);
       }
     }
+    for (const e of escolas.values()) if (e.fora) this.criarEscola(e);
     // garagem (ponto de partida)
     const [gx, gy] = this.fase.inicio.pos;
     const p = sprite(texturaEmoji("🅿️"), 0.3);
@@ -289,6 +313,75 @@ export class Mapa3D {
     m.position.set(this.px(x), 0.003, this.pz(y));
     m.receiveShadow = true;
     this.mundo.add(m);
+  }
+
+  // Cada ponto de entrega é uma escola, construída no terreno ao lado da parada.
+  localizarEscolas() {
+    const ocupado = new Map();
+    this.escolaDoDestino = new Map();
+    const VIZ = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    for (const p of this.fase.passageiros) {
+      const chave = p.destino.join(",");
+      if (this.escolaDoDestino.has(chave)) continue;
+      const [dx0, dy0] = p.destino;
+      const dentro = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.linhas;
+      let achou = null;
+      for (const fora of [false, true]) {          // primeiro um terreno da ilha; se não houver, a beira da ilha
+        for (const [dx, dy] of VIZ) {
+          const x = dx0 + dx, y = dy0 + dy;
+          if (dentro(x, y) === fora || this.ehRua(x, y) || ocupado.has(x + "," + y)) continue;
+          achou = { x, y, frente: [-dx, -dy], fora };
+          break;
+        }
+        if (achou) break;
+      }
+      if (!achou) continue;
+      ocupado.set(achou.x + "," + achou.y, achou);
+      this.escolaDoDestino.set(chave, achou);
+    }
+    return ocupado;
+  }
+
+  criarEscola(e) {
+    const cx = this.px(e.x), cz = this.pz(e.y);
+    const chao = new THREE.Mesh(new THREE.BoxGeometry(1, 0.12, 1), toon("#9be07a"));
+    chao.position.set(cx, 0.06, cz); chao.receiveShadow = true;
+    this.mundo.add(chao);
+    const g = new THREE.Group();
+    g.position.set(cx, 0.12, cz);
+    g.rotation.y = Math.atan2(-e.frente[0], -e.frente[1]);   // a frente (-z) olha para a rua
+    g.scale.setScalar(1.12);
+    const add = (geo, cor, x, y, z, sombra = true) => {
+      const m = new THREE.Mesh(geo, typeof cor === "string" ? toon(cor) : cor);
+      m.position.set(x, y, z); m.castShadow = sombra; m.receiveShadow = true;
+      g.add(m); return m;
+    };
+    add(new THREE.BoxGeometry(0.9, 0.012, 0.34), "#f3e2bf", 0, 0.006, -0.3, false);      // pátio
+    add(new THREE.BoxGeometry(0.8, 0.34, 0.44), "#fff1d6", 0, 0.17, 0.13);               // prédio
+    add(new THREE.BoxGeometry(0.86, 0.06, 0.5), "#f76707", 0, 0.37, 0.13);               // telhado
+    add(new THREE.BoxGeometry(0.2, 0.22, 0.2), "#fff1d6", 0, 0.51, 0.13);                // torre do sino
+    const topo = add(new THREE.ConeGeometry(0.18, 0.2, 4), "#e8590c", 0, 0.72, 0.13);
+    topo.rotation.y = Math.PI / 4;
+    add(new THREE.SphereGeometry(0.05, 12, 10), "#fcc419", 0, 0.5, 0.02, false);         // sino
+    add(new THREE.BoxGeometry(0.15, 0.21, 0.02), "#1c7ed6", 0, 0.105, -0.095, false);    // porta
+    for (const x of [-0.26, 0.26]) add(new THREE.BoxGeometry(0.15, 0.11, 0.02), "#a5d8ff", x, 0.17, -0.095, false);
+    const placa = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.1), new THREE.MeshBasicMaterial({ map: texturaPlacaEscola() }));
+    placa.position.set(0, 0.28, -0.1); placa.rotation.y = Math.PI;
+    g.add(placa);
+    add(new THREE.CylinderGeometry(0.012, 0.012, 0.52, 6), "#adb5bd", 0.38, 0.26, -0.32); // mastro
+    const piv = new THREE.Group();
+    piv.position.set(0.38, 0.45, -0.32);
+    const bandeira = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.09, 0.008), toon("#2f9e44"));
+    bandeira.position.x = 0.075; bandeira.castShadow = true;
+    const losango = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.01), toon("#ffd43b"));
+    losango.position.x = 0.075; losango.rotation.z = Math.PI / 4;
+    piv.add(bandeira, losango);
+    g.add(piv);
+    this.bandeiras.push(piv);
+    this.mundo.add(g);
+    g.updateMatrixWorld(true);
+    e.porta = g.localToWorld(new THREE.Vector3(0, 0, -0.17));    // onde a criança chega (pés no chão)
+    e.topo = new THREE.Vector3(cx, 1.3, cz);
   }
 
   criarQuarteirao(x, y, nivel) {
@@ -335,14 +428,19 @@ export class Mapa3D {
     this.pontos = [];
     this.fase.passageiros.forEach((p, i) => {
       const destino = this.criarParada(p.destino);
+      const escola = this.escolaDoDestino.get(p.destino.join(","));
       const icone = sprite(texturaEmoji(p.destino_icone), 0.56, 0.56, true);
-      icone.position.set(this.px(p.destino[0]) + 0.28, 0.62, this.pz(p.destino[1]) - 0.28);
+      if (escola) icone.position.copy(escola.topo);
+      else icone.position.set(this.px(p.destino[0]) + 0.28, 0.72, this.pz(p.destino[1]) - 0.28);
+      const iconeY = icone.position.y;
       this.dinamico.add(icone);
       const origem = p.origem ? this.criarParada(p.origem, true) : null;
       const pessoa = sprite(texturaEmoji(p.icone), 0.52, 0.52, true);
       const ok = sprite(texturaEmoji("✅"), 0.24, 0.24, true);
       this.dinamico.add(pessoa, ok);
-      this.pontos.push({ p, destino, origem, icone, pessoa, ok, fase: i * 0.9 });
+      // lugar onde a criança fica depois de entregue: na porta da escola
+      const chegada = escola ? escola.porta.clone() : new THREE.Vector3(this.px(p.destino[0]) - 0.22, 0, this.pz(p.destino[1]) - 0.18);
+      this.pontos.push({ p, destino, origem, icone, iconeY, pessoa, ok, chegada, fase: i * 0.9 });
     });
   }
 
@@ -421,6 +519,8 @@ export class Mapa3D {
   animarPasso(passo, duracao) {
     if (reduzido()) duracao = Math.min(duracao, 120);
     if (passo.acao === "condicao") duracao *= 0.6;
+    const temGente = passo.acao === "parar_no_ponto" && (passo.subiram?.length || passo.desceram?.length);
+    if (temGente && !reduzido()) duracao = Math.max(duracao, 1900);
     this.numeros.visible = false;
     this.grupoPrevia.visible = false;
     const de = { ...this.estado };
@@ -430,6 +530,7 @@ export class Mapa3D {
     if (this.anim) this.anim.resolve(false);
     return new Promise(resolve => {
       this.anim = { passo, de, dAng, duracao, inicio: performance.now(), resolve };
+      if (temGente) this.criancasNaParada(passo, duracao);
       if (passo.acao === "condicao") this.estado.balao = { texto: (passo.cond === "sinal_vermelho" ? "🚦" : "🧍") + "?", ate: Infinity };
     });
   }
@@ -559,26 +660,70 @@ export class Mapa3D {
     }
   }
 
+  // Crianças descendo (até a porta da escola, dando tchau) e subindo (do ponto até a porta do ônibus).
+  criancasNaParada(passo, dur) {
+    const porNome = nome => this.fase.passageiros.findIndex(p => p.nome === nome);
+    const [fx, fz] = DELTA[passo.dir];
+    const frente = new THREE.Vector3(fx, 0, fz), direita = new THREE.Vector3(-fz, 0, fx);
+    const centro = new THREE.Vector3(this.px(passo.x), 0, this.pz(passo.y));
+    const ladoPara = alvo => (direita.dot(alvo.clone().sub(centro)) < 0 ? -1 : 1);
+    const portaOnibus = (lado, fora) => centro.clone().addScaledVector(direita, lado * (fora ? 0.42 : 0.3)).addScaledVector(frente, -0.24)
+      .setY(fora ? 0 : 0.14);
+    let k = 0;
+    for (const nome of passo.desceram || []) {
+      const i = porNome(nome);
+      if (i < 0) continue;
+      const { p, chegada } = this.pontos[i];
+      const lado = ladoPara(chegada);
+      const calcada = centro.clone().addScaledVector(chegada.clone().sub(centro).setY(0).normalize(), 0.45).setY(0.02);
+      const atraso = k++ * 0.14;
+      this.efeito({
+        tipo: "andar", nome: p.nome, icone: p.icone, dur, lado, escondidoAntes: true, aceno: 0.8,
+        trechos: [
+          { de: portaOnibus(lado, false), para: portaOnibus(lado, true), ini: 0.05, fim: 0.22, pulo: true },
+          { de: portaOnibus(lado, true), para: calcada, ini: 0.22, fim: 0.45 },
+          { de: calcada, para: chegada, ini: 0.45, fim: 0.78 },
+        ].map(t => ({ ...t, ini: atraso + t.ini * (1 - atraso), fim: atraso + t.fim * (1 - atraso) })),
+      });
+    }
+    for (const nome of passo.subiram || []) {
+      const i = porNome(nome);
+      if (i < 0) continue;
+      const { p } = this.pontos[i];
+      const espera = new THREE.Vector3(this.px(p.origem[0]) - 0.22, 0.04, this.pz(p.origem[1]) - 0.18);
+      const lado = ladoPara(espera);
+      const atraso = k++ * 0.14;
+      this.efeito({
+        tipo: "andar", nome: p.nome, icone: p.icone, dur, lado, someDepois: atraso + 0.8 * (1 - atraso),
+        trechos: [
+          { de: espera, para: portaOnibus(lado, true), ini: 0.1, fim: 0.55 },
+          { de: portaOnibus(lado, true), para: portaOnibus(lado, false), ini: 0.55, fim: 0.78, pulo: true },
+        ].map(t => ({ ...t, ini: atraso + t.ini * (1 - atraso), fim: atraso + t.fim * (1 - atraso) })),
+      });
+    }
+  }
+
   efeitosDoPasso(passo) {
     const porNome = nome => this.fase.passageiros.find(p => p.nome === nome);
-    for (const nome of passo.subiram || []) {
-      const p = porNome(nome);
-      if (p) this.efeito({ tipo: "voar", icone: p.icone, de: [p.origem[0] - 0.25, p.origem[1] - 0.2], para: [passo.x, passo.y], dur: 500 });
-    }
     for (const nome of passo.desceram || []) {
       const p = porNome(nome);
       if (!p) continue;
-      this.efeito({ tipo: "voar", icone: p.icone, de: [passo.x, passo.y], para: [p.destino[0] - 0.25, p.destino[1] - 0.2], dur: 500 });
-      this.efeito({ tipo: "subir", texto: "💛", x: p.destino[0], y: p.destino[1], dur: 1000 });
+      const e = this.escolaDoDestino.get(p.destino.join(","));
+      if (e) this.efeito({ tipo: "subir", texto: "💛", x: e.x, y: e.y, dur: 1000, altura: 0.9 });
+      else this.efeito({ tipo: "subir", texto: "💛", x: p.destino[0], y: p.destino[1], dur: 1000 });
     }
     if (passo.evento === "esperou_verde") this.efeito({ tipo: "subir", texto: "📯", x: passo.x, y: passo.y + 0.3, dur: 1000 });
     if (passo.evento === "furou_sinal") this.efeito({ tipo: "subir", texto: "🚨", x: passo.x, y: passo.y, dur: 1000 });
   }
 
   efeito(e) {
-    if (reduzido() && e.tipo !== "voar") return;
+    if (reduzido() && e.tipo !== "voar" && e.tipo !== "andar") return;
     e.inicio = performance.now();
     if (e.tipo === "voar") e.obj = sprite(texturaEmoji(e.icone), 0.5, 0.5, true);
+    if (e.tipo === "andar") {
+      e.obj = sprite(texturaEmoji(e.icone), 0.46, 0.46, true);
+      if (e.aceno) { e.mao = sprite(texturaEmoji("👋"), 0.26, 0.26, true); e.mao.visible = false; this.dinamico.add(e.mao); }
+    }
     if (e.tipo === "subir") e.obj = sprite(texturaEmoji(e.texto), e.tam || 0.44, e.tam || 0.44, true);
     if (e.obj) this.dinamico.add(e.obj);
     this.efeitos.push(e);
@@ -619,6 +764,12 @@ export class Mapa3D {
     this.onibus.rotation.y = -est.ang;
     this.onibus.userData.corpo.rotation.z = est.inclina;
     this.onibus.userData.corpo.position.y = Math.sin(agora / 180) * 0.006;
+    for (const lado of [-1, 1]) {
+      const porta = this.onibus.userData.portas[lado];
+      const alvo = (this.portaAberta[lado] || 0) > agora ? -0.08 : -0.24;   // a folha desliza para trás
+      porta.position.z += (alvo - porta.position.z) * 0.3;
+    }
+    for (const b of this.bandeiras) b.rotation.y = Math.sin(agora / 380) * 0.35;
 
     // balão em cima do ônibus
     if (est.balao && agora > est.balao.ate) est.balao = null;
@@ -647,15 +798,15 @@ export class Mapa3D {
       const { p } = pt;
       pt.destino.material.opacity = estado === "a_bordo" ? 0.35 + pulso * 0.55 : 0;
       if (pt.origem) pt.origem.material.opacity = estado === "esperando" ? 0.35 + pulso * 0.55 : 0;
-      pt.icone.position.y = 0.72 + Math.sin(agora / 400 + i) * 0.05;
-      const voando = this.efeitos.some(e => e.tipo === "voar" && e.icone === p.icone);
+      pt.icone.position.y = pt.iconeY + Math.sin(agora / 400 + i) * 0.05;
+      const voando = this.efeitos.some(e => (e.tipo === "voar" || e.tipo === "andar") && e.nome === p.nome);
       pt.pessoa.visible = !voando && estado !== "a_bordo";
       pt.ok.visible = estado === "entregue" && !voando;
       if (estado === "esperando") {
         pt.pessoa.position.set(this.px(p.origem[0]) - 0.22, 0.3 + Math.abs(Math.sin(agora / 300 + pt.fase)) * 0.07, this.pz(p.origem[1]) - 0.18);
       } else if (estado === "entregue") {
-        pt.pessoa.position.set(this.px(p.destino[0]) - 0.22, 0.3, this.pz(p.destino[1]) - 0.18);
-        pt.ok.position.set(this.px(p.destino[0]) - 0.04, 0.58, this.pz(p.destino[1]) - 0.18);
+        pt.pessoa.position.set(pt.chegada.x, pt.chegada.y + 0.26 + Math.abs(Math.sin(agora / 500 + pt.fase)) * 0.03, pt.chegada.z);
+        pt.ok.position.set(pt.chegada.x + 0.16, pt.chegada.y + 0.56, pt.chegada.z);
       }
     });
 
@@ -684,8 +835,25 @@ export class Mapa3D {
     // efeitos
     this.efeitos = this.efeitos.filter(e => {
       const t = (agora - e.inicio) / e.dur;
-      if (t >= 1) { this.dinamico.remove(e.obj); return false; }
-      if (e.tipo === "voar") {
+      if (t >= 1) { this.dinamico.remove(e.obj); if (e.mao) this.dinamico.remove(e.mao); return false; }
+      if (e.tipo === "andar") {
+        const tr = e.trechos.find(s => t <= s.fim) || e.trechos[e.trechos.length - 1];
+        const u = Math.min(1, Math.max(0, (t - tr.ini) / (tr.fim - tr.ini)));
+        const pos = new THREE.Vector3().lerpVectors(tr.de, tr.para, tr.pulo ? u : suave(u));
+        const andando = !tr.pulo && u > 0 && u < 1;
+        pos.y += 0.23 + (tr.pulo ? Math.sin(Math.PI * u) * 0.16 : andando ? Math.abs(Math.sin(u * Math.PI * 6)) * 0.05 : 0);
+        e.obj.position.copy(pos);
+        e.obj.material.rotation = andando ? Math.sin(u * Math.PI * 6) * 0.12 : 0;
+        e.obj.visible = !(e.escondidoAntes && t < e.trechos[0].ini) && !(e.someDepois && t > e.someDepois);
+        const aberta = t >= e.trechos[0].ini - 0.05 && t <= (e.someDepois || e.trechos[0].fim) + 0.05;
+        if (aberta) this.portaAberta[e.lado] = agora + 80;
+        if (e.mao) {
+          e.mao.visible = t > e.aceno;
+          e.mao.position.set(pos.x + 0.2, pos.y + 0.12 + Math.sin(agora / 90) * 0.02, pos.z);
+          e.mao.material.rotation = Math.sin(agora / 110) * 0.5;
+          if (t > e.aceno) e.obj.position.y += Math.abs(Math.sin((t - e.aceno) * Math.PI * 4)) * 0.06;
+        }
+      } else if (e.tipo === "voar") {
         const k = suave(t);
         e.obj.position.set(this.px(lerp(e.de[0], e.para[0], k)), 0.3 + Math.sin(Math.PI * t) * 0.5, this.pz(lerp(e.de[1], e.para[1], k)));
       } else if (e.tipo === "subir") {
@@ -720,7 +888,12 @@ export class Mapa3D {
 
   // Afasta a câmera até a ilha inteira caber na tela (vista inclinada, de frente para o norte).
   enquadrar() {
-    const W = this.cols / 2 + 0.35, H = this.linhas / 2 + 0.35;
+    let W = this.cols / 2 + 0.35, H = this.linhas / 2 + 0.35;
+    for (const e of this.escolaDoDestino?.values() || []) {
+      if (!e.fora) continue;
+      W = Math.max(W, Math.abs(this.px(e.x)) + 0.5);
+      H = Math.max(H, Math.abs(this.pz(e.y)) + 0.5);
+    }
     const cantos = [];
     for (const x of [-W, W]) for (const z of [-H, H]) for (const y of [0, 0.5]) cantos.push(new THREE.Vector3(x, y, z));
     const elev = 58 * Math.PI / 180;

@@ -2,7 +2,7 @@
   "id": "3.1",
   "nivel": 3,
   "nome": "Quem está no ponto?",
-  "missao": "Leve a Dona Lúcia até a Feira. Cada dia ela espera num ponto diferente!",
+  "missao": "Leve a Luísa até a Escola Maré Alta. Cada dia ela espera num ponto diferente!",
   "fala": "Bem-vinda ao Centro! Aqui cada dia é diferente. Use o bloco SE: se tem passageiro aqui, pare no ponto. Assim o mesmo programa funciona na segunda, na terça e na quarta!",
   "mapa": [
     "#######",
@@ -23,9 +23,9 @@
       "dia": "Segunda",
       "passageiros": [
         {
-          "nome": "Dona Lúcia",
-          "tipo": "passageiro",
-          "icone": "👵🏽",
+          "nome": "Luísa",
+          "tipo": "aluno",
+          "icone": "👧🏽",
           "origem": [
             2,
             1
@@ -34,8 +34,8 @@
             6,
             1
           ],
-          "destino_nome": "Feira",
-          "destino_icone": "🍎"
+          "destino_nome": "Escola Maré Alta",
+          "destino_icone": "🏫"
         }
       ]
     },
@@ -43,9 +43,9 @@
       "dia": "Terça",
       "passageiros": [
         {
-          "nome": "Dona Lúcia",
-          "tipo": "passageiro",
-          "icone": "👵🏽",
+          "nome": "Luísa",
+          "tipo": "aluno",
+          "icone": "👧🏽",
           "origem": [
             4,
             1
@@ -54,8 +54,8 @@
             6,
             1
           ],
-          "destino_nome": "Feira",
-          "destino_icone": "🍎"
+          "destino_nome": "Escola Maré Alta",
+          "destino_icone": "🏫"
         }
       ]
     },
@@ -63,9 +63,9 @@
       "dia": "Quarta",
       "passageiros": [
         {
-          "nome": "Dona Lúcia",
-          "tipo": "passageiro",
-          "icone": "👵🏽",
+          "nome": "Luísa",
+          "tipo": "aluno",
+          "icone": "👧🏽",
           "origem": [
             3,
             1
@@ -74,8 +74,8 @@
             6,
             1
           ],
-          "destino_nome": "Feira",
-          "destino_icone": "🍎"
+          "destino_nome": "Escola Maré Alta",
+          "destino_icone": "🏫"
         }
       ]
     }

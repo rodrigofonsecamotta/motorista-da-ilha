@@ -2,7 +2,7 @@
   "id": "1.7",
   "nivel": 1,
   "nome": "Meia-volta",
-  "missao": "O Lucas está atrás do ônibus! Busque ele e leve até a Escola.",
+  "missao": "O Lucas está atrás do ônibus! Busque ele e leve até a Escola Ilha Verde.",
   "fala": "Ih, o Lucas ficou para trás! Para voltar, o ônibus precisa dar meia-volta.",
   "mapa": [
     "#####",
@@ -21,7 +21,7 @@
   "passageiros": [
     {
       "nome": "Lucas",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "👦🏼",
       "origem": [
         0,
@@ -31,7 +31,7 @@
         0,
         3
       ],
-      "destino_nome": "Escola",
+      "destino_nome": "Escola Ilha Verde",
       "destino_icone": "🏫"
     }
   ],

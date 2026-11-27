@@ -1,9 +1,9 @@
 {
   "id": "2.8",
   "nivel": 2,
-  "nome": "Seu Zé vai ao mercado",
-  "missao": "Busque o Seu Zé e leve ele até o Mercado sem furar o sinal. Limite: 12 blocos.",
-  "fala": "Grande final da avenida! Tem passageiro, curva e semáforo. O sinal abre no turno 8. Você consegue!",
+  "nome": "Zeca não pode se atrasar",
+  "missao": "Busque o Zeca e leve ele até a Escola Tartaruga sem furar o sinal. Limite: 12 blocos.",
+  "fala": "Grande final da avenida! Tem aluno, curva e semáforo. O sinal abre no turno 8. Você consegue!",
   "mapa": [
     ".......",
     ".######",
@@ -19,9 +19,9 @@
   },
   "passageiros": [
     {
-      "nome": "Seu Zé",
-      "tipo": "idoso",
-      "icone": "👴🏻",
+      "nome": "Zeca",
+      "tipo": "aluno",
+      "icone": "👦🏻",
       "origem": [
         0,
         0
@@ -30,8 +30,8 @@
         6,
         0
       ],
-      "destino_nome": "Mercado",
-      "destino_icone": "🛒"
+      "destino_nome": "Escola Tartaruga",
+      "destino_icone": "🏫"
     }
   ],
   "semaforos": [
@@ -54,7 +54,7 @@
   "blocos_ideais": 10,
   "max_blocos": 12,
   "dicas": [
-    "Primeiro suba e busque o Seu Zé. Depois conte em que turno você chega no sinal.",
+    "Primeiro suba e busque o Zeca. Depois conte em que turno você chega no sinal.",
     "Use o Passo a passo e olhe o contador de turnos."
   ],
   "solucao": [

@@ -2,7 +2,7 @@
   "id": "2.4",
   "nivel": 2,
   "nome": "A Avenida Comprida",
-  "missao": "Atravesse a avenida de 6 quarteirões usando no máximo 3 blocos.",
+  "missao": "Atravesse a avenida de 6 casas e deixe a Lena na Escola Concha Dourada usando no máximo 3 blocos.",
   "fala": "A maior avenida da ilha! Quem consegue atravessar usando só 3 blocos?",
   "mapa": [
     "#######",
@@ -18,16 +18,16 @@
   },
   "passageiros": [
     {
-      "nome": "Helena",
-      "tipo": "estudante",
-      "icone": "👩🏻‍🎓",
+      "nome": "Lena",
+      "tipo": "aluno",
+      "icone": "👧🏻",
       "origem": null,
       "destino": [
         6,
         1
       ],
-      "destino_nome": "Universidade",
-      "destino_icone": "🎓"
+      "destino_nome": "Escola Concha Dourada",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

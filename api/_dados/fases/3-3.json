@@ -2,7 +2,7 @@
   "id": "3.3",
   "nivel": 3,
   "nome": "O sinal que muda",
-  "missao": "Leve a Marina até o Cinema sem furar o sinal. Ele muda a cada dia!",
+  "missao": "Leve a Nina até a Escola Caracol sem furar o sinal. Ele muda a cada dia!",
   "fala": "O semáforo do Centro é imprevisível! Use o se com a pergunta: o sinal à frente está vermelho? Se estiver, espere.",
   "mapa": [
     "#######",
@@ -18,16 +18,16 @@
   },
   "passageiros": [
     {
-      "nome": "Marina",
-      "tipo": "passageiro",
-      "icone": "👩🏾",
+      "nome": "Nina",
+      "tipo": "aluno",
+      "icone": "👧🏾",
       "origem": null,
       "destino": [
         6,
         1
       ],
-      "destino_nome": "Cinema",
-      "destino_icone": "🎬"
+      "destino_nome": "Escola Caracol",
+      "destino_icone": "🏫"
     }
   ],
   "semaforos": [],

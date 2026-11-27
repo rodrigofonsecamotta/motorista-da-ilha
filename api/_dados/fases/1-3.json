@@ -1,9 +1,9 @@
 {
   "id": "1.3",
   "nivel": 1,
-  "nome": "Primeiro dia de trabalho",
-  "missao": "Busque a Ana no ponto e deixe ela na Escola, logo depois da esquina à direita.",
-  "fala": "Hoje você vai buscar sua primeira passageira! Pare no ponto da Ana para ela subir, e pare de novo na escola para ela descer.",
+  "nome": "Primeiro dia de aula",
+  "missao": "Busque a Ana no ponto e deixe ela na Escola Ilha Verde, logo depois da esquina à direita.",
+  "fala": "Hoje você vai buscar sua primeira aluna! Pare no ponto da Ana para ela subir, e pare de novo na escola para ela descer.",
   "mapa": [
     "#####",
     "....#",
@@ -20,7 +20,7 @@
   "passageiros": [
     {
       "nome": "Ana",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "👧🏻",
       "origem": [
         2,
@@ -30,7 +30,7 @@
         2,
         2
       ],
-      "destino_nome": "Escola",
+      "destino_nome": "Escola Ilha Verde",
       "destino_icone": "🏫"
     }
   ],

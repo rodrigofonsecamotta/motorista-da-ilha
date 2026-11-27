@@ -2,8 +2,8 @@
   "id": "1.1",
   "nivel": 1,
   "nome": "Saindo da garagem",
-  "missao": "Leve o Seu Antônio até a Padaria.",
-  "fala": "Bom dia! Eu sou a Dona Graça, chefe da garagem. O Seu Antônio já está no ônibus. Siga em frente até a padaria e pare no ponto!",
+  "missao": "Leve o Tonico até a Escola do Farol.",
+  "fala": "Bom dia! Eu sou a Dona Graça, chefe da garagem. O Tonico já está no ônibus escolar. Siga em frente até a escola e pare no ponto!",
   "mapa": [
     "#####",
     ".....",
@@ -18,16 +18,16 @@
   },
   "passageiros": [
     {
-      "nome": "Seu Antônio",
-      "tipo": "trabalhador",
-      "icone": "👨🏾‍🔧",
+      "nome": "Tonico",
+      "tipo": "aluno",
+      "icone": "👦🏾",
       "origem": null,
       "destino": [
         3,
         1
       ],
-      "destino_nome": "Padaria",
-      "destino_icone": "🥖"
+      "destino_nome": "Escola do Farol",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [
@@ -38,7 +38,7 @@
   ],
   "blocos_ideais": 4,
   "dicas": [
-    "Conte quantos quarteirões faltam até a padaria.",
+    "Conte as casas numeradas na rua até a escola.",
     "Depois de chegar, use o bloco de parar no ponto."
   ],
   "solucao": [

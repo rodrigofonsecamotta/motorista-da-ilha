@@ -2,7 +2,7 @@
   "id": "1.6",
   "nivel": 1,
   "nome": "Zigue-zague",
-  "missao": "Leve o Caio até a Biblioteca pela rua em escadinha.",
+  "missao": "Leve o Caio até a Escola Arco-Íris pela rua em escadinha.",
   "fala": "Que rua engraçada, parece uma escada! Vá com calma, um degrau de cada vez.",
   "mapa": [
     "..###",
@@ -20,15 +20,15 @@
   "passageiros": [
     {
       "nome": "Caio",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "🧒🏾",
       "origem": null,
       "destino": [
         3,
         2
       ],
-      "destino_nome": "Biblioteca",
-      "destino_icone": "📚"
+      "destino_nome": "Escola Arco-Íris",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

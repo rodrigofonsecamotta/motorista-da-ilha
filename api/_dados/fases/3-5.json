@@ -2,7 +2,7 @@
   "id": "3.5",
   "nivel": 3,
   "nome": "A volta no quarteirão",
-  "missao": "Dê a volta no quarteirão e leve todo mundo. Cada dia tem gente diferente!",
+  "missao": "Dê a volta no quarteirão e leve todos os alunos para a escola. Cada dia tem gente diferente!",
   "fala": "Repare: a volta tem três lados iguais. Um repetir dentro de outro repetir, com um se no meio, resolve tudo!",
   "mapa": [
     ".....",
@@ -26,7 +26,7 @@
       "passageiros": [
         {
           "nome": "Leo",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👦🏾",
           "origem": [
             2,
@@ -36,8 +36,8 @@
             4,
             3
           ],
-          "destino_nome": "Praça",
-          "destino_icone": "⛲"
+          "destino_nome": "Escola Coqueiral",
+          "destino_icone": "🏫"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "passageiros": [
         {
           "nome": "Leo",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👦🏾",
           "origem": [
             4,
@@ -56,12 +56,12 @@
             1,
             4
           ],
-          "destino_nome": "Praça",
-          "destino_icone": "⛲"
+          "destino_nome": "Escola Coqueiral",
+          "destino_icone": "🏫"
         },
         {
           "nome": "Mia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏽",
           "origem": [
             3,
@@ -71,8 +71,8 @@
             4,
             4
           ],
-          "destino_nome": "Museu",
-          "destino_icone": "🏛️"
+          "destino_nome": "Escola Girassol",
+          "destino_icone": "🏫"
         }
       ]
     },
@@ -81,7 +81,7 @@
       "passageiros": [
         {
           "nome": "Mia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏽",
           "origem": [
             4,
@@ -91,12 +91,12 @@
             2,
             4
           ],
-          "destino_nome": "Museu",
-          "destino_icone": "🏛️"
+          "destino_nome": "Escola Girassol",
+          "destino_icone": "🏫"
         },
         {
           "nome": "Leo",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👦🏾",
           "origem": [
             1,
@@ -106,8 +106,8 @@
             4,
             1
           ],
-          "destino_nome": "Praça",
-          "destino_icone": "⛲"
+          "destino_nome": "Escola Coqueiral",
+          "destino_icone": "🏫"
         }
       ]
     }
@@ -124,7 +124,7 @@
   "blocos_ideais": 6,
   "max_blocos": null,
   "dicas": [
-    "Cada lado tem 4 quarteirões. Depois de cada lado, vire à direita.",
+    "Cada lado tem 4 casas. Depois de cada lado, vire à direita.",
     "Por fora: repetir 3 vezes. Por dentro: repetir 4 vezes { seguir, se tem passageiro, parar }."
   ],
   "solucao": [

@@ -1,9 +1,9 @@
 {
   "id": "3.2",
   "nivel": 3,
-  "nome": "Dois passageiros",
-  "missao": "Leve o Caio e a Bia aos seus destinos. Eles mudam de ponto todo dia!",
-  "fala": "Agora são dois passageiros, e a rua faz uma curva. O se funciona igualzinho depois da curva!",
+  "nome": "Dois alunos",
+  "missao": "Leve o Caio e a Bia para as escolas deles. Eles mudam de ponto todo dia!",
+  "fala": "Agora são dois alunos, e a rua faz uma curva. O se funciona igualzinho depois da curva!",
   "mapa": [
     "#######",
     ".......",
@@ -25,7 +25,7 @@
       "passageiros": [
         {
           "nome": "Caio",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "🧒🏽",
           "origem": [
             2,
@@ -35,12 +35,12 @@
             6,
             3
           ],
-          "destino_nome": "Escola",
+          "destino_nome": "Escola Ilha Verde",
           "destino_icone": "🏫"
         },
         {
           "nome": "Bia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏻",
           "origem": [
             5,
@@ -50,8 +50,8 @@
             6,
             2
           ],
-          "destino_nome": "Biblioteca",
-          "destino_icone": "📚"
+          "destino_nome": "Escola Arco-Íris",
+          "destino_icone": "🏫"
         }
       ]
     },
@@ -60,7 +60,7 @@
       "passageiros": [
         {
           "nome": "Caio",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "🧒🏽",
           "origem": [
             4,
@@ -70,12 +70,12 @@
             6,
             2
           ],
-          "destino_nome": "Biblioteca",
-          "destino_icone": "📚"
+          "destino_nome": "Escola Arco-Íris",
+          "destino_icone": "🏫"
         },
         {
           "nome": "Bia",
-          "tipo": "passageiro",
+          "tipo": "aluno",
           "icone": "👧🏻",
           "origem": [
             6,
@@ -85,7 +85,7 @@
             6,
             3
           ],
-          "destino_nome": "Escola",
+          "destino_nome": "Escola Ilha Verde",
           "destino_icone": "🏫"
         }
       ]

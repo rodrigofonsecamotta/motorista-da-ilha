@@ -2,7 +2,7 @@
   "id": "2.1",
   "nivel": 2,
   "nome": "O bloco mágico",
-  "missao": "Leve o Davi até a Sorveteria usando o bloco repetir.",
+  "missao": "Leve o Davi até a Escola Brisa do Mar usando o bloco repetir.",
   "fala": "Bem-vindo à Grande Avenida! Aqui as ruas são compridas. O bloco repetir faz os blocos de dentro dele acontecerem várias vezes.",
   "mapa": [
     "#####",
@@ -19,15 +19,15 @@
   "passageiros": [
     {
       "nome": "Davi",
-      "tipo": "estudante",
+      "tipo": "aluno",
       "icone": "👦🏻",
       "origem": null,
       "destino": [
         4,
         1
       ],
-      "destino_nome": "Sorveteria",
-      "destino_icone": "🍦"
+      "destino_nome": "Escola Brisa do Mar",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [

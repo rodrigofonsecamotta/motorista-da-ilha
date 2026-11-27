@@ -2,8 +2,8 @@
   "id": "1.8",
   "nivel": 1,
   "nome": "A volta no bairro",
-  "missao": "Busque a Bia e leve ela até o Posto de saúde.",
-  "fala": "Último desafio do bairro! É um caminho comprido. Quem sabe no próximo nível a gente aprende um truque para escrever menos...",
+  "missao": "Busque a Bia e leve ela até a Escola Sol Nascente.",
+  "fala": "Último desafio do bairro! A Bia usa cadeira de rodas, e o ônibus tem rampa para ela. É um caminho comprido. Quem sabe no próximo nível a gente aprende um truque para escrever menos...",
   "mapa": [
     ".....",
     ".###.",
@@ -20,8 +20,8 @@
   "passageiros": [
     {
       "nome": "Bia",
-      "tipo": "cadeirante",
-      "icone": "👩🏽‍🦽",
+      "tipo": "aluno",
+      "icone": "🧑🏽‍🦽",
       "origem": [
         0,
         0
@@ -30,8 +30,8 @@
         4,
         2
       ],
-      "destino_nome": "Posto de saúde",
-      "destino_icone": "🏥"
+      "destino_nome": "Escola Sol Nascente",
+      "destino_icone": "🏫"
     }
   ],
   "blocos_liberados": [
